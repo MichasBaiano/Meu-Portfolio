@@ -1,11 +1,28 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Brilho Perdido — Projetos</title>
     <link rel="icon" type="image/png" href="../../assets/img/Favicon/Favicon.png">
+
+    <!-- Aplica o tema salvo antes de pintar a página -->
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('tema');
+                if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) { }
+            document.documentElement.classList.add('js');
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css">
 
     <!-- CSS principal -->
     <link rel="stylesheet" href="../../style.css">
@@ -37,37 +54,54 @@
 </head>
 
 <body>
-    <div class="particulas"></div>
+    <div class="particulas" aria-hidden="true"></div>
 
-    <nav class="navegacao">
-
-        <ul class="menu">
-            <li>
-                <a href="../../index.html" class="menu-link">Inicio</a>
-            </li>
-
-            <li>
-                <a href="../../index.html#projetos" class="menu-link">Projetos</a>
-            </li>
-
-    </nav>
+    <header class="navegacao" id="navegacao">
+        <div class="nav-inner">
+            <a data-i18n-attr="b60" href="../../index.html" class="logo" aria-label="Início">
+                <span data-i18n="b1" class="logo-marca">MJ</span><span data-i18n="b2" class="logo-ponto">.</span>
+            </a>
+            <nav data-i18n-attr="b61" aria-label="Principal">
+                <ul class="menu" id="menu">
+                    <li><a data-i18n="b3" href="../../index.html" class="menu-link">Início</a></li>
+                    <li><a data-i18n="b4" href="../../index.html#sobre" class="menu-link">Sobre</a></li>
+                    <li><a data-i18n="b5" href="../../index.html#projetos" class="menu-link ativo">Projetos</a></li>
+                    <li><a data-i18n="b6" href="../../index.html#contato" class="menu-link">Contato</a></li>
+                </ul>
+            </nav>
+            <div class="nav-acoes">
+                <div class="idiomas" role="group" aria-label="Idioma / Language">
+                    <button type="button" data-idioma="pt" aria-pressed="true" title="Português">PT</button>
+                    <button type="button" data-idioma="en" aria-pressed="false" title="English">EN</button>
+                    <button type="button" data-idioma="es" aria-pressed="false" title="Español">ES</button>
+                </div>
+                <button data-i18n-attr="b62" class="btn-icone" id="btn-tema" type="button" aria-label="Alternar tema claro/escuro">
+                    <i class="fa-solid fa-moon icone-escuro"></i>
+                    <i class="fa-solid fa-sun icone-claro"></i>
+                </button>
+                <button data-i18n-attr="b63" class="btn-icone btn-menu" id="btn-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
 
     <main>
 
         <div class="projeto-header">
             <div class="header-bg"></div>
-            <img class="projeto-thumb" src="../../assets/img/Foto-Projetos/brilho perdido.jpeg" alt="Brilho Perdido">
+            <img data-i18n-attr="b64" class="projeto-thumb" src="../../assets/img/Foto-Projetos/brilho perdido.jpeg" alt="Brilho Perdido">
 
             <div class="meta">
-                <h1 class="projeto-titulo">Brilho Perdido</h1>
-                <p class="projeto-sobre">
+                <h1 data-i18n="b7" class="projeto-titulo">Brilho Perdido</h1>
+                <p data-i18n="b8" class="projeto-sobre">
                     <strong>Brilho Perdido</strong> é um RPG ambientado em fases misteriosas que exploram a cidade de
                     Pedro II e suas lendas.
                     A jornada leva o jogador por caminhos repletos de mitologia, segredos e desafios únicos, fundindo
                     cultura local com fantasia e ação.
                 </p>
 
-                <p class="projeto-sobre">
+                <p data-i18n="b9" class="projeto-sobre">
                     Inspirado na lenda da <em>Baleia Gigante</em>, o jogo foi desenvolvido em <strong>Unity</strong> com
                     <strong>C#</strong>
                     e apresentado no evento <strong>OPALATECH IV</strong>, conquistando o 🥈 <strong>2º lugar</strong>
@@ -77,140 +111,181 @@
                 <div class="btn-row">
                     <a class="btn github" href="https://github.com/MichasBaiano/Brilho-Perdido" target="_blank"
                         rel="noopener">
-                        <i class="fa-brands fa-github"></i><span>Ver no GitHub</span>
+                        <i class="fa-brands fa-github"></i><span data-i18n="b10">Ver no GitHub</span>
                     </a>
                     <a class="btn linkedin"
                         href="https://www.linkedin.com/posts/devmichelferreira_hoje-compartilho-mais-um-projeto-desenvolvido-activity-7381422604517150720-M_rW"
                         target="_blank" rel="noopener">
-                        <i class="fa-brands fa-linkedin"></i><span>Ver no LinkedIn</span>
+                        <i class="fa-brands fa-linkedin"></i><span data-i18n="b11">Ver no LinkedIn</span>
                     </a>
                 </div>
             </div>
         </div>
 
         <section class="mecanicas">
-            <h2 class="secao-titulo">Mecânicas do Jogo</h2>
+            <h2 data-i18n="b12" class="secao-titulo">Mecânicas do Jogo</h2>
             <div class="mecanicas-grid">
                 <div class="mecanica-card">
                     <i class="fa-solid fa-person-running"></i>
-                    <h3>Exploração</h3>
-                    <p>Ambientes inspirados em Pedro II e suas lendas locais, cheios de segredos.</p>
+                    <h3 data-i18n="b13">Exploração</h3>
+                    <p data-i18n="b14">Ambientes inspirados em Pedro II e suas lendas locais, cheios de segredos.</p>
                 </div>
                 <div class="mecanica-card">
                     <i class="fa-solid fa-dragon"></i>
-                    <h3>Mitologia</h3>
-                    <p>Baseado na lenda da Baleia Gigante, recriando criaturas e ambientes mitológicos em 2D.</p>
+                    <h3 data-i18n="b15">Mitologia</h3>
+                    <p data-i18n="b16">Baseado na lenda da Baleia Gigante, recriando criaturas e ambientes mitológicos em 2D.</p>
                 </div>
                 <div class="mecanica-card">
                     <i class="fa-solid fa-puzzle-piece"></i>
-                    <h3>Desafios</h3>
-                    <p>Combates que exigem estratégia e curiosidade do jogador.</p>
+                    <h3 data-i18n="b17">Desafios</h3>
+                    <p data-i18n="b18">Combates que exigem estratégia e curiosidade do jogador.</p>
                 </div>
                 <div class="mecanica-card">
                     <i class="fa-solid fa-gamepad"></i>
-                    <h3>Progressão</h3>
-                    <p>Fases conectadas por narrativa e upgrades, incentivando a exploração e a imersão.</p>
+                    <h3 data-i18n="b19">Progressão</h3>
+                    <p data-i18n="b20">Fases conectadas por narrativa e upgrades, incentivando a exploração e a imersão.</p>
                 </div>
             </div>
         </section>
 
         <section class="tecnologias">
-            <h2 class="secao-titulo">Tecnologias Utilizadas</h2>
+            <h2 data-i18n="b21" class="secao-titulo">Tecnologias Utilizadas</h2>
             <div class="owl-carousel owl-theme" id="skills-carousel">
                 <div class="item tech-item">
                     <i class="fa-brands fa-unity"></i>
-                    <strong>Unity</strong>
+                    <strong data-i18n="b22">Unity</strong>
                 </div>
                 <div class="item tech-item">
                     <i class="fa-solid fa-code"></i>
-                    <strong>C#</strong>
+                    <strong data-i18n="b23">C#</strong>
                 </div>
                 <div class="item tech-item">
                     <i class="fa-brands fa-github"></i>
-                    <strong>GitHub</strong>
+                    <strong data-i18n="b24">GitHub</strong>
                 </div>
                 <div class="item tech-item">
                     <i class="fa-solid fa-music"></i>
-                    <strong>FL Studio</strong>
+                    <strong data-i18n="b25">FL Studio</strong>
                 </div>
             </div>
         </section>
 
         <section class="galeria">
-            <h2 class="secao-titulo">Galeria do Projeto</h2>
+            <h2 data-i18n="b26" class="secao-titulo">Galeria do Projeto</h2>
             <div class="owl-carousel owl-theme project-gallery" id="gallery-carousel">
                 <div class="item">
                     <figure>
-                        <img class="galeria-thumb" src="./imagens/premio.jpeg" alt="Imagem 1 do projeto"
+                        <img data-i18n-attr="b65" class="galeria-thumb" src="./imagens/premio.jpeg" alt="Imagem 1 do projeto"
                             data-full="./imagens/premio.jpeg">
-                        <figcaption>Premiação do projeto</figcaption>
+                        <figcaption data-i18n="b27">Premiação do projeto</figcaption>
                     </figure>
                 </div>
 
                 <div class="item">
                     <figure>
-                        <img class="galeria-thumb" src="./imagens/baleia.jpeg" alt="Imagem 2 do projeto"
+                        <img data-i18n-attr="b66" class="galeria-thumb" src="./imagens/baleia.jpeg" alt="Imagem 2 do projeto"
                             data-full="./imagens/baleia.jpeg">
-                        <figcaption>Arte da lenda da baleia na igreja de Pedro II</figcaption>
+                        <figcaption data-i18n="b28">Arte da lenda da baleia na igreja de Pedro II</figcaption>
                     </figure>
                 </div>
 
                 <div class="item">
                     <figure>
-                        <img class="galeria-thumb" src="./imagens/igrejadep2.jpeg" alt="Imagem 3 do projeto"
+                        <img data-i18n-attr="b67" class="galeria-thumb" src="./imagens/igrejadep2.jpeg" alt="Imagem 3 do projeto"
                             data-full="./imagens/igrejadep2.jpeg">
-                        <figcaption>Igreja de Pedro II</figcaption>
+                        <figcaption data-i18n="b29">Igreja de Pedro II</figcaption>
                     </figure>
                 </div>
 
                 <div class="item">
                     <figure>
-                        <img class="galeria-thumb" src="./imagens/creditos.jpeg" alt="Imagem 4 do projeto"
+                        <img data-i18n-attr="b68" class="galeria-thumb" src="./imagens/creditos.jpeg" alt="Imagem 4 do projeto"
                             data-full="./imagens/creditos.jpeg">
-                        <figcaption>Créditos finais</figcaption>
+                        <figcaption data-i18n="b30">Créditos finais</figcaption>
                     </figure>
                 </div>
             </div>
         </section>
 
         <section class="premiacao">
-            <h2 class="secao-titulo">Reconhecimento</h2>
-            <blockquote class="premio">
+            <h2 data-i18n="b31" class="secao-titulo">Reconhecimento</h2>
+            <blockquote data-i18n="b32" class="premio">
                 🥈 2º Lugar — Competição de Jogos do OPALATECH IV (IFPI Campus Pedro II)
             </blockquote>
-            <p class="premio-texto">
+            <p data-i18n="b33" class="premio-texto">
                 O jogo foi elogiado pela originalidade, narrativa e integração entre mitologia e tecnologia.
                 Apresentado com sucesso ao público e a uma banca de especialistas em desenvolvimento de jogos.
             </p>
         </section>
 
         <section class="aprendizados">
-            <h2 class="secao-titulo">O que Aprendi</h2>
+            <h2 data-i18n="b34" class="secao-titulo">O que Aprendi</h2>
             <ul class="lista-aprendizados">
-                <li>Planejar o ciclo completo de desenvolvimento de um jogo no Unity.</li>
-                <li>Aplicar boas práticas em C# para scripts de interação e física.</li>
-                <li>Gerenciar versões e trabalho colaborativo no GitHub.</li>
-                <li>Apresentar projetos técnicos de forma visual e envolvente em eventos acadêmicos.</li>
+                <li data-i18n="b35">Planejar o ciclo completo de desenvolvimento de um jogo no Unity.</li>
+                <li data-i18n="b36">Aplicar boas práticas em C# para scripts de interação e física.</li>
+                <li data-i18n="b37">Gerenciar versões e trabalho colaborativo no GitHub.</li>
+                <li data-i18n="b38">Apresentar projetos técnicos de forma visual e envolvente em eventos acadêmicos.</li>
             </ul>
         </section>
 
         <nav class="projeto-nav">
-            <a href="../../index.html#projetos" class="projeto-nav-link prev">
+            <a data-i18n="b39" href="../../index.html#projetos" class="projeto-nav-link prev">
                 <i class="fa-solid fa-arrow-left"></i> Voltar para Projetos
             </a>
-            <a href="../capelaobet/capelaobet.html" class="projeto-nav-link next">
+            <a data-i18n="b40" href="../capelaobet/capelaobet.html" class="projeto-nav-link next">
                 Próximo Projeto: Capelão.Bet <i class="fa-solid fa-arrow-right"></i>
             </a>
         </nav>
 
     </main>
 
-    <footer class="footer">
-        <p>© 2025 Michel Júnior — Todos os direitos reservados.</p>
+    <footer class="rodape">
+        <div class="container">
+            <div class="rodape-topo">
+                <div class="rodape-intro">
+                    <p data-i18n="b41" class="rodape-nome">Michel Júnior<span>.</span></p>
+                    <p data-i18n="b42" class="rodape-frase">Desenvolvedor Full Stack: sistemas web, jogos e suporte de TI.</p>
+                    <p data-i18n="b43" class="rodape-sobre">Feito à mão com HTML, CSS e JavaScript puro, sem framework, publicado no GitHub Pages.</p>
+                    <p data-i18n="b44" class="rodape-status"><span class="ponto-online" aria-hidden="true"></span> Disponível para novas oportunidades</p>
+                </div>
+                <nav data-i18n-attr="b69" class="rodape-coluna" aria-label="Navegação do rodapé">
+                    <p data-i18n="b45" class="rodape-titulo">Navegação</p>
+                    <ul class="rodape-links dividido">
+                        <li><a data-i18n="b46" href="../../index.html#sobre">Sobre</a></li>
+                        <li><a data-i18n="b47" href="../../index.html#projetos">Projetos</a></li>
+                        <li><a data-i18n="b48" href="../../index.html#experiencia">Experiência</a></li>
+                        <li><a data-i18n="b49" href="../../index.html#servicos">Serviços</a></li>
+                        <li><a data-i18n="b50" href="../../index.html#contato">Contato</a></li>
+                        <li><a data-i18n="b51" href="../../index.html#inicio">Início</a></li>
+                    </ul>
+                </nav>
+                <div class="rodape-coluna">
+                    <p data-i18n="b52" class="rodape-titulo">Redes</p>
+                    <ul class="rodape-links">
+                        <li><a data-i18n="b53" href="https://github.com/MichasBaiano" target="_blank" rel="noopener">GitHub</a></li>
+                        <li><a data-i18n="b54" href="https://www.linkedin.com/in/devmichelferreira" target="_blank" rel="noopener">LinkedIn</a></li>
+                        <li><a data-i18n="b55" href="mailto:programamichel@gmail.com">E-mail</a></li>
+                        <li><a data-i18n="b56" href="https://wa.me/5586994958052" target="_blank" rel="noopener">WhatsApp</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="rodape-base">
+                <p class="rodape-direitos">© <span id="ano">2026</span> Michel Júnior · Pedro II – PI. <span data-i18n="b57">Todos os direitos reservados.</span></p>
+                <div class="rodape-stack">
+                    <span data-i18n="b58">Feito com</span>
+                    <ul data-i18n-attr="b70" aria-label="Tecnologias deste site">
+                        <li data-i18n-attr="b71" title="HTML5"><i class="devicon-html5-plain"></i></li>
+                        <li data-i18n-attr="b72" title="CSS3"><i class="devicon-css3-plain"></i></li>
+                        <li data-i18n-attr="b73" title="JavaScript"><i class="devicon-javascript-plain"></i></li>
+                        <li data-i18n-attr="b74" title="GitHub"><i class="devicon-github-original"></i></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
     </footer>
 
     <div id="imageModal" class="modal">
-        <span class="close">&times;</span>
+        <span data-i18n="b59" class="close">&times;</span>
         <img class="modal-content" id="modalImg">
         <div id="caption"></div>
     </div>
@@ -219,6 +294,11 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
 
+    <script src="../../scripts/idiomas/brilhoperdido.js"></script>
+
+    <script src="../../scripts/idioma.js"></script>
+
+    <script src="../../scripts/home.js"></script>
     <script src="../../scripts/main.js"></script>
 </body>
 </html>

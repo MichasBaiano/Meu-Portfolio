@@ -1,11 +1,28 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>FazFrete — Projetos</title>
     <link rel="icon" type="image/png" href="../../assets/img/Favicon/Favicon.png">
+
+    <!-- Aplica o tema salvo antes de pintar a página -->
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('tema');
+                if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) { }
+            document.documentElement.classList.add('js');
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css">
 
     <!-- CSS principal -->
     <link rel="stylesheet" href="../../style.css">
@@ -37,41 +54,58 @@
 </head>
 
 <body>
-    <div class="particulas"></div>
+    <div class="particulas" aria-hidden="true"></div>
 
-    <nav class="navegacao">
-
-        <ul class="menu">
-            <li>
-                <a href="../../index.html" class="menu-link">Inicio</a>
-            </li>
-
-            <li>
-                <a href="../../index.html#projetos" class="menu-link">Projetos</a>
-            </li>
-
-    </nav>
+    <header class="navegacao" id="navegacao">
+        <div class="nav-inner">
+            <a data-i18n-attr="f58" href="../../index.html" class="logo" aria-label="Início">
+                <span data-i18n="f1" class="logo-marca">MJ</span><span data-i18n="f2" class="logo-ponto">.</span>
+            </a>
+            <nav data-i18n-attr="f59" aria-label="Principal">
+                <ul class="menu" id="menu">
+                    <li><a data-i18n="f3" href="../../index.html" class="menu-link">Início</a></li>
+                    <li><a data-i18n="f4" href="../../index.html#sobre" class="menu-link">Sobre</a></li>
+                    <li><a data-i18n="f5" href="../../index.html#projetos" class="menu-link ativo">Projetos</a></li>
+                    <li><a data-i18n="f6" href="../../index.html#contato" class="menu-link">Contato</a></li>
+                </ul>
+            </nav>
+            <div class="nav-acoes">
+                <div class="idiomas" role="group" aria-label="Idioma / Language">
+                    <button type="button" data-idioma="pt" aria-pressed="true" title="Português">PT</button>
+                    <button type="button" data-idioma="en" aria-pressed="false" title="English">EN</button>
+                    <button type="button" data-idioma="es" aria-pressed="false" title="Español">ES</button>
+                </div>
+                <button data-i18n-attr="f60" class="btn-icone" id="btn-tema" type="button" aria-label="Alternar tema claro/escuro">
+                    <i class="fa-solid fa-moon icone-escuro"></i>
+                    <i class="fa-solid fa-sun icone-claro"></i>
+                </button>
+                <button data-i18n-attr="f61" class="btn-icone btn-menu" id="btn-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
 
     <main>
 
         <div class="projeto-header">
             <div class="header-bg"></div>
-            <img class="projeto-thumb" src="../../assets/img/Foto-Projetos/fazfrete.png" alt="Urna Eleitoral">
+            <img data-i18n-attr="f62" class="projeto-thumb" src="../../assets/img/Foto-Projetos/fazfrete.png" alt="Urna Eleitoral">
 
             <div class="meta">
-                <h1 class="projeto-titulo">FazFrete</h1>
-                <p class="projeto-sobre">O <strong>FazFrete</strong> é um projeto para um aplicativo móvel
+                <h1 data-i18n="f7" class="projeto-titulo">FazFrete</h1>
+                <p data-i18n="f8" class="projeto-sobre">O <strong>FazFrete</strong> é um projeto para um aplicativo móvel
                     (cross-platform) no qual será desenvolvido com <strong>React Native</strong> para solucionar
                     dificuldade de organização de transporte e fretamento em Pedro II.
                 </p>
 
-                <p class="projeto-sobre">O projeto utilizará um backend em <strong>Node.js (Express)</strong>, com
+                <p data-i18n="f9" class="projeto-sobre">O projeto utilizará um backend em <strong>Node.js (Express)</strong>, com
                     autenticação via <strong>Firebase</strong> e banco de dados <strong>PostgreSQL</strong>. A aplicação
                     integrará a <strong>API do Google Maps</strong> para rastreio em tempo real
                     <strong>Socket.io</strong> para o chat.
                 </p>
 
-                <p class="projeto-sobre">O resultado será uma solução robusta e escalável, que conecta clientes e
+                <p data-i18n="f10" class="projeto-sobre">O resultado será uma solução robusta e escalável, que conecta clientes e
                     motoristas, demonstrando domínio prático de <i>desenvolvimento mobile</i> e <i>arquitetura de
                         microsserviços.</i></p>
 
@@ -79,46 +113,46 @@
                     <a class="btn figma"
                         href="https://www.figma.com/design/mQmTYBik0wRikSh3n9FpvB/fretesP2?node-id=0-1&t=G4DmDjF3KcYyHNBB-1"
                         target="_blank" rel="noopener">
-                        <i class="fa-brands fa-figma"></i><span>Ver no Figma</span>
+                        <i class="fa-brands fa-figma"></i><span data-i18n="f11">Ver no Figma</span>
                     </a>
                     <a class="btn linkedin"
                         href="https://www.linkedin.com/posts/devmichelferreira_documenta%C3%A7%C3%A3o-do-sistema-activity-7386045888298639360-075m?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFTuLuUBBLovr77J_BpDqwxXk8ww0gKe5-s"
                         target="_blank" rel="noopener">
-                        <i class="fa-brands fa-linkedin"></i><span>Ver no LinkedIn</span>
+                        <i class="fa-brands fa-linkedin"></i><span data-i18n="f12">Ver no LinkedIn</span>
                     </a>
                 </div>
             </div>
         </div>
 
         <section class="funcionalidades">
-            <h2 class="secao-titulo">Funcionalidades Desejadas do Projeto</h2>
+            <h2 data-i18n="f13" class="secao-titulo">Funcionalidades Desejadas do Projeto</h2>
             <div class="funcionalidades-grid">
 
                 <div class="funcionalidades-card">
                     <i class="fa-solid fa-mobile-screen"></i>
-                    <h3>App de Fretagem</h3>
-                    <p>Plataforma para organizar o transporte coletivo e a fretagem de carros e mercadorias em Pedro II.
+                    <h3 data-i18n="f14">App de Fretagem</h3>
+                    <p data-i18n="f15">Plataforma para organizar o transporte coletivo e a fretagem de carros e mercadorias em Pedro II.
                     </p>
                 </div>
 
                 <div class="funcionalidades-card">
                     <i class="fa-solid fa-address-book"></i>
-                    <h3>Gestão de Perfis</h3>
-                    <p>Sistema de cadastro e login para Clientes, Motoristas e Administradores, com perfis detalhados e
+                    <h3 data-i18n="f16">Gestão de Perfis</h3>
+                    <p data-i18n="f17">Sistema de cadastro e login para Clientes, Motoristas e Administradores, com perfis detalhados e
                         autenticação via Google/Facebook.</p>
                 </div>
 
                 <div class="funcionalidades-card">
                     <i class="fa-solid fa-route"></i>
-                    <h3>Solicitação e Rastreio</h3>
-                    <p>Permite ao cliente solicitar fretes informando origem/destino e acompanhar a viagem em tempo real
+                    <h3 data-i18n="f18">Solicitação e Rastreio</h3>
+                    <p data-i18n="f19">Permite ao cliente solicitar fretes informando origem/destino e acompanhar a viagem em tempo real
                         no mapa.</p>
                 </div>
 
                 <div class="funcionalidades-card">
                     <i class="fa-solid fa-comments-dollar"></i>
-                    <h3>Chat e Pagamentos</h3>
-                    <p>Chat em tempo real entre cliente e motorista e um sistema integrado para gerenciamento de
+                    <h3 data-i18n="f20">Chat e Pagamentos</h3>
+                    <p data-i18n="f21">Chat em tempo real entre cliente e motorista e um sistema integrado para gerenciamento de
                         pagamentos, incluindo Pix.</p>
                 </div>
 
@@ -126,73 +160,73 @@
         </section>
 
         <section class="tecnologias">
-            <h2 class="secao-titulo">Tecnologias A Ser Aplicadas</h2>
+            <h2 data-i18n="f22" class="secao-titulo">Tecnologias A Ser Aplicadas</h2>
 
             <div class="owl-carousel owl-theme" id="skills-carousel">
 
                 <div class="item tech-item">
                     <i class="fa-brands fa-react"></i>
-                    <strong>React Native</strong>
+                    <strong data-i18n="f23">React Native</strong>
                 </div>
 
                 <div class="item tech-item">
                     <i class="fa-brands fa-node-js"></i>
-                    <strong>Node.js (Express)</strong>
+                    <strong data-i18n="f24">Node.js (Express)</strong>
                 </div>
 
                 <div class="item tech-item">
                     <i class="fa-solid fa-database"></i>
-                    <strong>PostgreSQL</strong>
+                    <strong data-i18n="f25">PostgreSQL</strong>
                 </div>
 
                 <div class="item tech-item">
                     <i class="fa-solid fa-fire"></i>
-                    <strong>Firebase (Auth/DB)</strong>
+                    <strong data-i18n="f26">Firebase (Auth/DB)</strong>
                 </div>
 
                 <div class="item tech-item">
                     <i class="fa-solid fa-map-location-dot"></i>
-                    <strong>Google Maps API</strong>
+                    <strong data-i18n="f27">Google Maps API</strong>
                 </div>
 
             </div>
         </section>
 
         <section class="documentos">
-            <h2 class="secao-titulo">Documentos do projeto</h2>
+            <h2 data-i18n="f28" class="secao-titulo">Documentos do projeto</h2>
 
             <div class="funcionalidades-grid">
                 <div class="funcionalidades-card">
                     <a href="https://drive.google.com/drive/folders/1Y_bsH0_f1OuC0P75yLwd1sPhShNcKg0h?usp=sharing"
-                        target="_blank" class="btn">Ver Documentação</a></i>
+                        target="_blank" class="btn btn-doc"><i class="fa-solid fa-folder-open"></i><span data-i18n="f29">Ver Documentação</span></a>
                 </div>
             </div>
         </section>
 
         <section class="aprendizados">
-            <h2 class="secao-titulo">O que Aprendi</h2>
+            <h2 data-i18n="f30" class="secao-titulo">O que Aprendi</h2>
             <ul class="lista-aprendizados">
-                <li>
+                <li data-i18n="f31">
                     Analisar um problema de logística local (a dificuldade de fretagem em Pedro II) e definir escopo,
                     justificativa e público-alvo de uma solução de software.
                 </li>
-                <li>
+                <li data-i18n="f32">
                     Identificar os Atores do sistema (Cliente, Motorista, Admin) e especificarrequisitos funcionais
                     detalhados através de Casos de Uso.
                 </li>
-                <li>
+                <li data-i18n="f33">
                     Documentar os fluxos de eventos de cada funcionalidade, especificando o Fluxo Básico, Fluxos
                     Alternativos e Fluxos de Exceção.
                 </li>
-                <li>
+                <li data-i18n="f34">
                     Modelar a arquitetura e os processos do sistema utilizando Diagramas de Caso de Uso, Diagramas de
                     Classe e Diagramas de Atividade/Sequência.
                 </li>
-                <li>
+                <li data-i18n="f35">
                     Pesquisar, comparar e selecionar a arquitetura de tecnologias (stack) mais adequada para os
                     requisitos do projeto, incluindo React Native, Node.js e Firebase.
                 </li>
-                <li>
+                <li data-i18n="f36">
                     Projetar e criar protótipos de alta fidelidade (mockups) para a interface do usuário (UI),definindo
                     a experiência de navegação do aplicativo.
                 </li>
@@ -200,22 +234,63 @@
         </section>
 
         <nav class="projeto-nav">
-            <a href="../../index.html#projetos" class="projeto-nav-link prev">
+            <a data-i18n="f37" href="../../index.html#projetos" class="projeto-nav-link prev">
                 <i class="fa-solid fa-arrow-left"></i> Voltar para Projetos
             </a>
-            <a href="../urnaeleitoral/urna.html" class="projeto-nav-link next">
+            <a data-i18n="f38" href="../urnaeleitoral/urna.html" class="projeto-nav-link next">
                 Próximo Projeto: Urna Eleitoral <i class="fa-solid fa-arrow-right"></i>
             </a>
         </nav>
 
     </main>
 
-    <footer class="footer">
-        <p>© 2025 Michel Júnior — Todos os direitos reservados.</p>
+    <footer class="rodape">
+        <div class="container">
+            <div class="rodape-topo">
+                <div class="rodape-intro">
+                    <p data-i18n="f39" class="rodape-nome">Michel Júnior<span>.</span></p>
+                    <p data-i18n="f40" class="rodape-frase">Desenvolvedor Full Stack: sistemas web, jogos e suporte de TI.</p>
+                    <p data-i18n="f41" class="rodape-sobre">Feito à mão com HTML, CSS e JavaScript puro, sem framework, publicado no GitHub Pages.</p>
+                    <p data-i18n="f42" class="rodape-status"><span class="ponto-online" aria-hidden="true"></span> Disponível para novas oportunidades</p>
+                </div>
+                <nav data-i18n-attr="f63" class="rodape-coluna" aria-label="Navegação do rodapé">
+                    <p data-i18n="f43" class="rodape-titulo">Navegação</p>
+                    <ul class="rodape-links dividido">
+                        <li><a data-i18n="f44" href="../../index.html#sobre">Sobre</a></li>
+                        <li><a data-i18n="f45" href="../../index.html#projetos">Projetos</a></li>
+                        <li><a data-i18n="f46" href="../../index.html#experiencia">Experiência</a></li>
+                        <li><a data-i18n="f47" href="../../index.html#servicos">Serviços</a></li>
+                        <li><a data-i18n="f48" href="../../index.html#contato">Contato</a></li>
+                        <li><a data-i18n="f49" href="../../index.html#inicio">Início</a></li>
+                    </ul>
+                </nav>
+                <div class="rodape-coluna">
+                    <p data-i18n="f50" class="rodape-titulo">Redes</p>
+                    <ul class="rodape-links">
+                        <li><a data-i18n="f51" href="https://github.com/MichasBaiano" target="_blank" rel="noopener">GitHub</a></li>
+                        <li><a data-i18n="f52" href="https://www.linkedin.com/in/devmichelferreira" target="_blank" rel="noopener">LinkedIn</a></li>
+                        <li><a data-i18n="f53" href="mailto:programamichel@gmail.com">E-mail</a></li>
+                        <li><a data-i18n="f54" href="https://wa.me/5586994958052" target="_blank" rel="noopener">WhatsApp</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="rodape-base">
+                <p class="rodape-direitos">© <span id="ano">2026</span> Michel Júnior · Pedro II – PI. <span data-i18n="f55">Todos os direitos reservados.</span></p>
+                <div class="rodape-stack">
+                    <span data-i18n="f56">Feito com</span>
+                    <ul data-i18n-attr="f64" aria-label="Tecnologias deste site">
+                        <li data-i18n-attr="f65" title="HTML5"><i class="devicon-html5-plain"></i></li>
+                        <li data-i18n-attr="f66" title="CSS3"><i class="devicon-css3-plain"></i></li>
+                        <li data-i18n-attr="f67" title="JavaScript"><i class="devicon-javascript-plain"></i></li>
+                        <li data-i18n-attr="f68" title="GitHub"><i class="devicon-github-original"></i></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
     </footer>
 
     <div id="imageModal" class="modal">
-        <span class="close">&times;</span>
+        <span data-i18n="f57" class="close">&times;</span>
         <img class="modal-content" id="modalImg">
         <div id="caption"></div>
     </div>
@@ -224,6 +299,11 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
 
+    <script src="../../scripts/idiomas/fazfrete.js"></script>
+
+    <script src="../../scripts/idioma.js"></script>
+
+    <script src="../../scripts/home.js"></script>
     <script src="../../scripts/main.js"></script>
 </body>
 </html>

@@ -1,11 +1,28 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Capelao.BET — Projetos</title>
     <link rel="icon" type="image/png" href="../../assets/img/Favicon/Favicon.png">
+
+    <!-- Aplica o tema salvo antes de pintar a página -->
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('tema');
+                if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) { }
+            document.documentElement.classList.add('js');
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css">
 
     <!-- CSS principal -->
     <link rel="stylesheet" href="../../style.css">
@@ -37,179 +54,237 @@
 </head>
 
 <body>
-    <div class="particulas"></div>
+    <div class="particulas" aria-hidden="true"></div>
 
-    <nav class="navegacao">
-
-        <ul class="menu">
-            <li>
-                <a href="../../index.html" class="menu-link">Inicio</a>
-            </li>
-
-            <li>
-                <a href="../../index.html#projetos" class="menu-link">Projetos</a>
-            </li>
-
-    </nav>
+    <header class="navegacao" id="navegacao">
+        <div class="nav-inner">
+            <a data-i18n-attr="c60" href="../../index.html" class="logo" aria-label="Início">
+                <span data-i18n="c1" class="logo-marca">MJ</span><span data-i18n="c2" class="logo-ponto">.</span>
+            </a>
+            <nav data-i18n-attr="c61" aria-label="Principal">
+                <ul class="menu" id="menu">
+                    <li><a data-i18n="c3" href="../../index.html" class="menu-link">Início</a></li>
+                    <li><a data-i18n="c4" href="../../index.html#sobre" class="menu-link">Sobre</a></li>
+                    <li><a data-i18n="c5" href="../../index.html#projetos" class="menu-link ativo">Projetos</a></li>
+                    <li><a data-i18n="c6" href="../../index.html#contato" class="menu-link">Contato</a></li>
+                </ul>
+            </nav>
+            <div class="nav-acoes">
+                <div class="idiomas" role="group" aria-label="Idioma / Language">
+                    <button type="button" data-idioma="pt" aria-pressed="true" title="Português">PT</button>
+                    <button type="button" data-idioma="en" aria-pressed="false" title="English">EN</button>
+                    <button type="button" data-idioma="es" aria-pressed="false" title="Español">ES</button>
+                </div>
+                <button data-i18n-attr="c62" class="btn-icone" id="btn-tema" type="button" aria-label="Alternar tema claro/escuro">
+                    <i class="fa-solid fa-moon icone-escuro"></i>
+                    <i class="fa-solid fa-sun icone-claro"></i>
+                </button>
+                <button data-i18n-attr="c63" class="btn-icone btn-menu" id="btn-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
 
     <main>
 
         <div class="projeto-header">
             <div class="header-bg"></div>
-            <img class="projeto-thumb" src="../../assets/img/Foto-Projetos/capelaobet.jpeg" alt="Capelao.BET">
+            <img data-i18n-attr="c64" class="projeto-thumb" src="../../assets/img/Foto-Projetos/capelaobet.jpeg" alt="Capelao.BET">
 
             <div class="meta">
-                <h1 class="projeto-titulo">Capelao.BET</h1>
-                <p class="projeto-sobre">O <strong>Capelão.Bet</strong> é um sistema web desenvolvido com
+                <h1 data-i18n="c7" class="projeto-titulo">Capelao.BET</h1>
+                <p data-i18n="c8" class="projeto-sobre">O <strong>Capelão.Bet</strong> é um sistema web desenvolvido com
                     <strong>Flask(Python)</strong> para gerenciar apostas e eventos esportivos.
                 </p>
 
-                <p class="projeto-sobre">O projeto aplica o padrão <strong>MVC</strong>, com autenticação de usuários,
+                <p data-i18n="c9" class="projeto-sobre">O projeto aplica o padrão <strong>MVC</strong>, com autenticação de usuários,
                     administração de apostas e banco de dados <strong>SQLite</strong>, além de um frontend leve em
                     <strong>HTML</strong>, <strong>CSS</strong> e <strong>JavaScript.</strong>
                 </p>
 
-                <p class="projeto-sobre">O resultado é uma aplicação organizada, intuitiva e escalável, que demonstra
+                <p data-i18n="c10" class="projeto-sobre">O resultado é uma aplicação organizada, intuitiva e escalável, que demonstra
                     domínio prático de <i>desenvolvimento web</i> e <i>arquitetura de software.</i></p>
 
                 <div class="btn-row">
                     <a class="btn github" href="https://github.com/sidnasc/capelao.bet" target="_blank" rel="noopener">
-                        <i class="fa-brands fa-github"></i><span>Ver no GitHub</span>
+                        <i class="fa-brands fa-github"></i><span data-i18n="c11">Ver no GitHub</span>
                     </a>
                     <a class="btn linkedin"
                         href="https://www.linkedin.com/posts/devmichelferreira_hoje-trago-mais-um-projeto-desenvolvido-activity-7379153991454130177-mvbo?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFTuLuUBBLovr77J_BpDqwxXk8ww0gKe5-s"
                         target="_blank" rel="noopener">
-                        <i class="fa-brands fa-linkedin"></i><span>Ver no LinkedIn</span>
+                        <i class="fa-brands fa-linkedin"></i><span data-i18n="c12">Ver no LinkedIn</span>
                     </a>
                 </div>
             </div>
         </div>
 
         <section class="funcionalidades">
-            <h2 class="secao-titulo">Funcionalidades Implementadas</h2>
+            <h2 data-i18n="c13" class="secao-titulo">Funcionalidades Implementadas</h2>
             <div class="funcionalidades-grid">
                 <div class="funcionalidades-card">
                     <i class="fa-solid fa-users"></i>
-                    <h3>Usuários</h3>
-                    <p>Cadastro e autenticação de usuários. Tela principal de navegação. Acesso a eventos disponíveis
+                    <h3 data-i18n="c14">Usuários</h3>
+                    <p data-i18n="c15">Cadastro e autenticação de usuários. Tela principal de navegação. Acesso a eventos disponíveis
                         para aposta.</p>
                 </div>
                 <div class="funcionalidades-card">
                     <i class="fa-solid fa-hand-holding-dollar"></i>
-                    <h3>Apostas</h3>
-                    <p>Criação de apostas com base nos eventos. Armazenamento e listagem de apostas feitas.</p>
+                    <h3 data-i18n="c16">Apostas</h3>
+                    <p data-i18n="c17">Criação de apostas com base nos eventos. Armazenamento e listagem de apostas feitas.</p>
                 </div>
                 <div class="funcionalidades-card">
                     <i class="fa-solid fa-cogs"></i>
-                    <h3>Administração</h3>
-                    <p>Interface de administração com visualização de usuários, apostas e resultados. Cadastro e
+                    <h3 data-i18n="c18">Administração</h3>
+                    <p data-i18n="c19">Interface de administração com visualização de usuários, apostas e resultados. Cadastro e
                         gerenciamento de eventos.</p>
                 </div>
                 <div class="funcionalidades-card">
                     <i class="fa-solid fa-calendar"></i>
-                    <h3>Eventos</h3>
-                    <p>Registro de novos eventos. Controle de eventos ativos e já finalizados.</p>
+                    <h3 data-i18n="c20">Eventos</h3>
+                    <p data-i18n="c21">Registro de novos eventos. Controle de eventos ativos e já finalizados.</p>
                 </div>
             </div>
         </section>
 
         <section class="tecnologias">
-            <h2 class="secao-titulo">Tecnologias e Conceitos Aplicados</h2>
+            <h2 data-i18n="c22" class="secao-titulo">Tecnologias e Conceitos Aplicados</h2>
             <div class="owl-carousel owl-theme" id="skills-carousel">
                 <div class="item tech-item">
                     <i class="fa-brands fa-python"></i>
-                    <strong>Python</strong>
+                    <strong data-i18n="c23">Python</strong>
                 </div>
                 <div class="item tech-item">
                     <i class="fa-solid fa-flask"></i>
-                    <strong>Flask</strong>
+                    <strong data-i18n="c24">Flask</strong>
                 </div>
                 <div class="item tech-item">
                     <i class="fa-solid fa-database"></i>
-                    <strong>SQLite</strong>
+                    <strong data-i18n="c25">SQLite</strong>
                 </div>
                 <div class="item tech-item">
                     <i class="fa-brands fa-github"></i>
-                    <strong>GitHub</strong>
+                    <strong data-i18n="c26">GitHub</strong>
                 </div>
                 <div class="item tech-item">
                     <i class="fa-solid fa-diagram-project"></i>
-                    <strong>MVC</strong>
+                    <strong data-i18n="c27">MVC</strong>
                 </div>
         </section>
 
         <section class="galeria">
-            <h2 class="secao-titulo">Galeria do Projeto</h2>
+            <h2 data-i18n="c28" class="secao-titulo">Galeria do Projeto</h2>
             <div class="owl-carousel owl-theme project-gallery" id="gallery-carousel">
                 <div class="item">
                     <figure>
-                        <img class="galeria-thumb" src="./imagens/teladecadastro.png" alt="Imagem 1 do projeto"
+                        <img data-i18n-attr="c65" class="galeria-thumb" src="./imagens/teladecadastro.png" alt="Imagem 1 do projeto"
                             data-full="./imagens/teladecadastro.png">
-                        <figcaption>Tela de Cadastro</figcaption>
+                        <figcaption data-i18n="c29">Tela de Cadastro</figcaption>
                     </figure>
                 </div>
 
                 <div class="item">
                     <figure>
-                        <img class="galeria-thumb" src="./imagens/teladelogin.png" alt="Imagem 2 do projeto"
+                        <img data-i18n-attr="c66" class="galeria-thumb" src="./imagens/teladelogin.png" alt="Imagem 2 do projeto"
                             data-full="./imagens/teladelogin.png">
-                        <figcaption>Tela de Login</figcaption>
+                        <figcaption data-i18n="c30">Tela de Login</figcaption>
                     </figure>
                 </div>
 
                 <div class="item">
                     <figure>
-                        <img class="galeria-thumb" src="./imagens/telaadmin.png" alt="Imagem 3 do projeto"
+                        <img data-i18n-attr="c67" class="galeria-thumb" src="./imagens/telaadmin.png" alt="Imagem 3 do projeto"
                             data-full="./imagens/telaadmin.png">
-                        <figcaption>Tela do Admin</figcaption>
+                        <figcaption data-i18n="c31">Tela do Admin</figcaption>
                     </figure>
                 </div>
 
                 <div class="item">
                     <figure>
-                        <img class="galeria-thumb" src="./imagens/telainicial.png" alt="Imagem 4 do projeto"
+                        <img data-i18n-attr="c68" class="galeria-thumb" src="./imagens/telainicial.png" alt="Imagem 4 do projeto"
                             data-full="./imagens/telainicial.png">
-                        <figcaption>Tela inicial do Usuário comum</figcaption>
+                        <figcaption data-i18n="c32">Tela inicial do Usuário comum</figcaption>
                     </figure>
                 </div>
 
                 <div class="item">
                     <figure>
-                        <img class="galeria-thumb" src="./imagens/jogodobixo.png" alt="Imagem 5 do projeto"
+                        <img data-i18n-attr="c69" class="galeria-thumb" src="./imagens/jogodobixo.png" alt="Imagem 5 do projeto"
                             data-full="./imagens/jogodobixo.png">
-                        <figcaption>Jogo do Bixo</figcaption>
+                        <figcaption data-i18n="c33">Jogo do Bixo</figcaption>
                     </figure>
                 </div>
             </div>
         </section>
 
         <section class="aprendizados">
-            <h2 class="secao-titulo">O que Aprendi</h2>
+            <h2 data-i18n="c34" class="secao-titulo">O que Aprendi</h2>
             <ul class="lista-aprendizados">
-                <li>Planejar e desenvolver um sistema web completo com cadastro e autenticação de usuários.</li>
-                <li>Implementar funcionalidades como eventos, gerenciamento de dados e navegação dinâmica.</li>
-                <li>Utilizar boas práticas em front-end e back-end, incluindo HTML, CSS, JavaScript e MVC.</li>
-                <li>Gerenciar versionamento e colaboração com GitHub de forma organizada.</li>
+                <li data-i18n="c35">Planejar e desenvolver um sistema web completo com cadastro e autenticação de usuários.</li>
+                <li data-i18n="c36">Implementar funcionalidades como eventos, gerenciamento de dados e navegação dinâmica.</li>
+                <li data-i18n="c37">Utilizar boas práticas em front-end e back-end, incluindo HTML, CSS, JavaScript e MVC.</li>
+                <li data-i18n="c38">Gerenciar versionamento e colaboração com GitHub de forma organizada.</li>
             </ul>
         </section>
 
         <nav class="projeto-nav">
-            <a href="../../index.html#projetos" class="projeto-nav-link prev">
+            <a data-i18n="c39" href="../../index.html#projetos" class="projeto-nav-link prev">
                 <i class="fa-solid fa-arrow-left"></i> Voltar para Projetos
             </a>
-            <a href="../fazfrete/fazfrete.html" class="projeto-nav-link next">
+            <a data-i18n="c40" href="../fazfrete/fazfrete.html" class="projeto-nav-link next">
                 Próximo Projeto: FazFrete <i class="fa-solid fa-arrow-right"></i>
             </a>
         </nav>
 
     </main>
 
-    <footer class="footer">
-        <p>© 2025 Michel Júnior — Todos os direitos reservados.</p>
+    <footer class="rodape">
+        <div class="container">
+            <div class="rodape-topo">
+                <div class="rodape-intro">
+                    <p data-i18n="c41" class="rodape-nome">Michel Júnior<span>.</span></p>
+                    <p data-i18n="c42" class="rodape-frase">Desenvolvedor Full Stack: sistemas web, jogos e suporte de TI.</p>
+                    <p data-i18n="c43" class="rodape-sobre">Feito à mão com HTML, CSS e JavaScript puro, sem framework, publicado no GitHub Pages.</p>
+                    <p data-i18n="c44" class="rodape-status"><span class="ponto-online" aria-hidden="true"></span> Disponível para novas oportunidades</p>
+                </div>
+                <nav data-i18n-attr="c70" class="rodape-coluna" aria-label="Navegação do rodapé">
+                    <p data-i18n="c45" class="rodape-titulo">Navegação</p>
+                    <ul class="rodape-links dividido">
+                        <li><a data-i18n="c46" href="../../index.html#sobre">Sobre</a></li>
+                        <li><a data-i18n="c47" href="../../index.html#projetos">Projetos</a></li>
+                        <li><a data-i18n="c48" href="../../index.html#experiencia">Experiência</a></li>
+                        <li><a data-i18n="c49" href="../../index.html#servicos">Serviços</a></li>
+                        <li><a data-i18n="c50" href="../../index.html#contato">Contato</a></li>
+                        <li><a data-i18n="c51" href="../../index.html#inicio">Início</a></li>
+                    </ul>
+                </nav>
+                <div class="rodape-coluna">
+                    <p data-i18n="c52" class="rodape-titulo">Redes</p>
+                    <ul class="rodape-links">
+                        <li><a data-i18n="c53" href="https://github.com/MichasBaiano" target="_blank" rel="noopener">GitHub</a></li>
+                        <li><a data-i18n="c54" href="https://www.linkedin.com/in/devmichelferreira" target="_blank" rel="noopener">LinkedIn</a></li>
+                        <li><a data-i18n="c55" href="mailto:programamichel@gmail.com">E-mail</a></li>
+                        <li><a data-i18n="c56" href="https://wa.me/5586994958052" target="_blank" rel="noopener">WhatsApp</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="rodape-base">
+                <p class="rodape-direitos">© <span id="ano">2026</span> Michel Júnior · Pedro II – PI. <span data-i18n="c57">Todos os direitos reservados.</span></p>
+                <div class="rodape-stack">
+                    <span data-i18n="c58">Feito com</span>
+                    <ul data-i18n-attr="c71" aria-label="Tecnologias deste site">
+                        <li data-i18n-attr="c72" title="HTML5"><i class="devicon-html5-plain"></i></li>
+                        <li data-i18n-attr="c73" title="CSS3"><i class="devicon-css3-plain"></i></li>
+                        <li data-i18n-attr="c74" title="JavaScript"><i class="devicon-javascript-plain"></i></li>
+                        <li data-i18n-attr="c75" title="GitHub"><i class="devicon-github-original"></i></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
     </footer>
 
     <div id="imageModal" class="modal">
-        <span class="close">&times;</span>
+        <span data-i18n="c59" class="close">&times;</span>
         <img class="modal-content" id="modalImg">
         <div id="caption"></div>
     </div>
@@ -218,6 +293,11 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
 
+    <script src="../../scripts/idiomas/capelaobet.js"></script>
+
+    <script src="../../scripts/idioma.js"></script>
+
+    <script src="../../scripts/home.js"></script>
     <script src="../../scripts/main.js"></script>
 </body>
 </html>
