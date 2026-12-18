@@ -1,11 +1,28 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Urna Eleitoral — Projetos</title>
     <link rel="icon" type="image/png" href="../../assets/img/Favicon/Favicon.png">
+
+    <!-- Aplica o tema salvo antes de pintar a página -->
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('tema');
+                if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) { }
+            document.documentElement.classList.add('js');
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css">
 
     <!-- CSS principal -->
     <link rel="stylesheet" href="../../style.css">
@@ -36,144 +53,161 @@
 </head>
 
 <body>
-    <div class="particulas"></div>
+    <div class="particulas" aria-hidden="true"></div>
 
-    <nav class="navegacao">
-
-        <ul class="menu">
-            <li>
-                <a href="../../index.html" class="menu-link">Inicio</a>
-            </li>
-
-            <li>
-                <a href="../../index.html#projetos" class="menu-link">Projetos</a>
-            </li>
-
-    </nav>
+    <header class="navegacao" id="navegacao">
+        <div class="nav-inner">
+            <a data-i18n-attr="u61" href="../../index.html" class="logo" aria-label="Início">
+                <span data-i18n="u1" class="logo-marca">MJ</span><span data-i18n="u2" class="logo-ponto">.</span>
+            </a>
+            <nav data-i18n-attr="u62" aria-label="Principal">
+                <ul class="menu" id="menu">
+                    <li><a data-i18n="u3" href="../../index.html" class="menu-link">Início</a></li>
+                    <li><a data-i18n="u4" href="../../index.html#sobre" class="menu-link">Sobre</a></li>
+                    <li><a data-i18n="u5" href="../../index.html#projetos" class="menu-link ativo">Projetos</a></li>
+                    <li><a data-i18n="u6" href="../../index.html#contato" class="menu-link">Contato</a></li>
+                </ul>
+            </nav>
+            <div class="nav-acoes">
+                <div class="idiomas" role="group" aria-label="Idioma / Language">
+                    <button type="button" data-idioma="pt" aria-pressed="true" title="Português">PT</button>
+                    <button type="button" data-idioma="en" aria-pressed="false" title="English">EN</button>
+                    <button type="button" data-idioma="es" aria-pressed="false" title="Español">ES</button>
+                </div>
+                <button data-i18n-attr="u63" class="btn-icone" id="btn-tema" type="button" aria-label="Alternar tema claro/escuro">
+                    <i class="fa-solid fa-moon icone-escuro"></i>
+                    <i class="fa-solid fa-sun icone-claro"></i>
+                </button>
+                <button data-i18n-attr="u64" class="btn-icone btn-menu" id="btn-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
 
     <main>
 
         <div class="projeto-header">
             <div class="header-bg"></div>
-            <img class="projeto-thumb" src="../../assets/img/Foto-Projetos/urna.jpeg" alt="Urna Eleitoral">
+            <img data-i18n-attr="u65" class="projeto-thumb" src="../../assets/img/Foto-Projetos/urna.jpeg" alt="Urna Eleitoral">
 
             <div class="meta">
-                <h1 class="projeto-titulo">Urna Eletrônica em Java</h1>
-                <p class="projeto-sobre">A <strong>Urna Eletrônica em Java</strong> é um projeto focado em simular de
+                <h1 data-i18n="u7" class="projeto-titulo">Urna Eletrônica em Java</h1>
+                <p data-i18n="u8" class="projeto-sobre">A <strong>Urna Eletrônica em Java</strong> é um projeto focado em simular de
                     forma fiel o funcionamento da urna eleitoral brasileira, tanto no aspecto visual quanto funcional.
                 </p>
 
-                <p class="projeto-sobre">O sistema aplica princípios de <strong>Orientação a Objetos</strong>, com
+                <p data-i18n="u9" class="projeto-sobre">O sistema aplica princípios de <strong>Orientação a Objetos</strong>, com
                     gerenciamento de eleitores e candidatos, e utiliza <strong>Java Swing</strong> para a interface
                     gráfica e <strong>Java Sound API</strong> para os áudios característicos.</p>
 
-                <p class="projeto-sobre">Organizado em camadas (Pessoas, Eleicao, View), o resultado é um recurso
+                <p data-i18n="u10" class="projeto-sobre">Organizado em camadas (Pessoas, Eleicao, View), o resultado é um recurso
                     didático que demonstra domínio prático de <i>desenvolvimento de interfaces</i> e <i>programação
                         Java.</i></p>
 
                 <div class="btn-row">
                     <a class="btn github" href="https://github.com/RecantoDoJohn/ProjetoUrnaEletronica" target="_blank"
                         rel="noopener">
-                        <i class="fa-brands fa-github"></i><span>Ver no GitHub</span>
+                        <i class="fa-brands fa-github"></i><span data-i18n="u11">Ver no GitHub</span>
                     </a>
                     <a class="btn linkedin"
                         href="https://www.linkedin.com/posts/devmichelferreira_documenta%C3%A7%C3%A3o-do-sistema-ugcPost-7386045886755409920-cW5_?utm_source=share&utm_medium=member_desktop&rcm=ACoAAGFSUp8Beq3388kA2-JeC47cVSODitkU8t4"
                         target="_blank" rel="noopener">
-                        <i class="fa-brands fa-linkedin"></i><span>Ver no LinkedIn</span>
+                        <i class="fa-brands fa-linkedin"></i><span data-i18n="u12">Ver no LinkedIn</span>
                     </a>
                 </div>
             </div>
         </div>
 
         <section class="funcionalidades">
-            <h2 class="secao-titulo">Funcionalidades do Projeto</h2>
+            <h2 data-i18n="u13" class="secao-titulo">Funcionalidades do Projeto</h2>
             <div class="funcionalidades-grid">
 
                 <div class="funcionalidades-card">
                     <i class="fa-solid fa-desktop"></i>
-                    <h3>Interface Fiel</h3>
-                    <p>Interface gráfica inspirada na urna real, com teclas numéricas e botões de confirmação, correção
+                    <h3 data-i18n="u14">Interface Fiel</h3>
+                    <p data-i18n="u15">Interface gráfica inspirada na urna real, com teclas numéricas e botões de confirmação, correção
                         e branco.</p>
                 </div>
 
                 <div class="funcionalidades-card">
                     <i class="fa-solid fa-address-book"></i>
-                    <h3>Gerenciamento</h3>
-                    <p>Cadastro e gerenciamento completo de eleitores, candidatos e partidos políticos.</p>
+                    <h3 data-i18n="u16">Gerenciamento</h3>
+                    <p data-i18n="u17">Cadastro e gerenciamento completo de eleitores, candidatos e partidos políticos.</p>
                 </div>
 
                 <div class="funcionalidades-card">
                     <i class="fa-solid fa-check-to-slot"></i>
-                    <h3>Votação Completa</h3>
-                    <p>Processo de votação completo, incluindo registro, validação e apuração dos votos.</p>
+                    <h3 data-i18n="u18">Votação Completa</h3>
+                    <p data-i18n="u19">Processo de votação completo, incluindo registro, validação e apuração dos votos.</p>
                 </div>
 
                 <div class="funcionalidades-card">
                     <i class="fa-solid fa-volume-up"></i>
-                    <h3>Áudio Imersivo</h3>
-                    <p>Reprodução do áudio característico da urna brasileira para aumentar a imersão no processo.</p>
+                    <h3 data-i18n="u20">Áudio Imersivo</h3>
+                    <p data-i18n="u21">Reprodução do áudio característico da urna brasileira para aumentar a imersão no processo.</p>
                 </div>
 
             </div>
         </section>
 
         <section class="tecnologias">
-            <h2 class="secao-titulo">Tecnologias e Conceitos Aplicados</h2>
+            <h2 data-i18n="u22" class="secao-titulo">Tecnologias e Conceitos Aplicados</h2>
 
             <div class="owl-carousel owl-theme" id="skills-carousel">
 
                 <div class="item tech-item">
                     <i class="fa-brands fa-java"></i>
-                    <strong>Java</strong>
+                    <strong data-i18n="u23">Java</strong>
                 </div>
 
                 <div class="item tech-item">
                     <i class="fa-solid fa-window-maximize"></i>
-                    <strong>Java Swing</strong>
+                    <strong data-i18n="u24">Java Swing</strong>
                 </div>
 
                 <div class="item tech-item">
                     <i class="fa-solid fa-volume-up"></i>
-                    <strong>Java Sound API</strong>
+                    <strong data-i18n="u25">Java Sound API</strong>
                 </div>
 
                 <div class="item tech-item">
                     <i class="fa-solid fa-diagram-project"></i>
-                    <strong>Orientação a Objetos</strong>
+                    <strong data-i18n="u26">Orientação a Objetos</strong>
                 </div>
 
                 <div class="item tech-item">
                     <i class="fa-solid fa-layer-group"></i>
-                    <strong>Arquitetura em Camadas</strong>
+                    <strong data-i18n="u27">Arquitetura em Camadas</strong>
                 </div>
 
             </div>
         </section>
 
         <section class="galeria">
-            <h2 class="secao-titulo">Galeria do Projeto</h2>
+            <h2 data-i18n="u28" class="secao-titulo">Galeria do Projeto</h2>
             <div class="owl-carousel owl-theme project-gallery" id="gallery-carousel">
                 <div class="item">
                     <figure>
-                        <img class="galeria-thumb" src="./imagens/mesario.png" alt="Imagem 1 do projeto"
+                        <img data-i18n-attr="u66" class="galeria-thumb" src="./imagens/mesario.png" alt="Imagem 1 do projeto"
                             data-full="./imagens/mesario.png">
-                        <figcaption>Tela do Mesário</figcaption>
+                        <figcaption data-i18n="u29">Tela do Mesário</figcaption>
                     </figure>
                 </div>
 
                 <div class="item">
                     <figure>
-                        <img class="galeria-thumb" src="./imagens/urna.png" alt="Imagem 2 do projeto"
+                        <img data-i18n-attr="u67" class="galeria-thumb" src="./imagens/urna.png" alt="Imagem 2 do projeto"
                             data-full="./imagens/urna.png">
-                        <figcaption>Interface de Votação</figcaption>
+                        <figcaption data-i18n="u30">Interface de Votação</figcaption>
                     </figure>
                 </div>
 
                 <div class="item">
                     <figure>
-                        <img class="galeria-thumb" src="./imagens/diagramadeclasse.png" alt="Imagem 3 do projeto"
+                        <img data-i18n-attr="u68" class="galeria-thumb" src="./imagens/diagramadeclasse.png" alt="Imagem 3 do projeto"
                             data-full="./imagens/diagramadeclasse.png">
-                        <figcaption>Diagrama de Classes</figcaption>
+                        <figcaption data-i18n="u31">Diagrama de Classes</figcaption>
                     </figure>
                 </div>
 
@@ -181,48 +215,89 @@
         </section>
 
         <section class="documentos">
-            <h2 class="secao-titulo">Documentos do projeto</h2>
+            <h2 data-i18n="u32" class="secao-titulo">Documentos do projeto</h2>
 
             <div class="funcionalidades-grid">
                 <div class="funcionalidades-card">
                     <a href="https://drive.google.com/file/d/1b3D-NYYPfxvNgNH4cvKegfAgRESgAOqY/view?usp=sharing"
-                        target="_blank" class="btn">Ver Projeto Inicial</a>
+                        target="_blank" class="btn btn-doc"><i class="fa-solid fa-folder-open"></i><span data-i18n="u33">Ver Projeto Inicial</span></a>
                 </div>
             </div>
         </section>
 
         <section class="aprendizados">
-            <h2 class="secao-titulo">O que Aprendi</h2>
+            <h2 data-i18n="u34" class="secao-titulo">O que Aprendi</h2>
             <ul class="lista-aprendizados">
-                <li>Planejar e desenvolver uma aplicação desktop complexa, simulando um sistema real (Urna Eletrônica).
+                <li data-i18n="u35">Planejar e desenvolver uma aplicação desktop complexa, simulando um sistema real (Urna Eletrônica).
                 </li>
-                <li>Implementar interfaces gráficas (GUI) interativas e funcionais utilizando a biblioteca Java Swing.
+                <li data-i18n="u36">Implementar interfaces gráficas (GUI) interativas e funcionais utilizando a biblioteca Java Swing.
                 </li>
-                <li>Aplicar conceitos sólidos de Programação Orientada a Objetos (POO) para gerenciar Pessoas, Partidos
+                <li data-i18n="u37">Aplicar conceitos sólidos de Programação Orientada a Objetos (POO) para gerenciar Pessoas, Partidos
                     e Votos.</li>
-                <li>Estruturar um projeto em camadas (View, Eleição, Pessoas), separando responsabilidades.</li>
-                <li>Integrar recursos multimídia em uma aplicação Java, como a reprodução de áudio com a Java Sound API.
+                <li data-i18n="u38">Estruturar um projeto em camadas (View, Eleição, Pessoas), separando responsabilidades.</li>
+                <li data-i18n="u39">Integrar recursos multimídia em uma aplicação Java, como a reprodução de áudio com a Java Sound API.
                 </li>
             </ul>
         </section>
 
         <nav class="projeto-nav">
-            <a href="../../index.html#projetos" class="projeto-nav-link prev">
+            <a data-i18n="u40" href="../../index.html#projetos" class="projeto-nav-link prev">
                 <i class="fa-solid fa-arrow-left"></i> Voltar para Projetos
             </a>
-            <a href="../brilhoperdido/brilhoperdido.html" class="projeto-nav-link next">
+            <a data-i18n="u41" href="../brilhoperdido/brilhoperdido.html" class="projeto-nav-link next">
                 Próximo Projeto: Brilho Perdido <i class="fa-solid fa-arrow-right"></i>
             </a>
         </nav>
 
     </main>
 
-    <footer class="footer">
-        <p>© 2025 Michel Júnior — Todos os direitos reservados.</p>
+    <footer class="rodape">
+        <div class="container">
+            <div class="rodape-topo">
+                <div class="rodape-intro">
+                    <p data-i18n="u42" class="rodape-nome">Michel Júnior<span>.</span></p>
+                    <p data-i18n="u43" class="rodape-frase">Desenvolvedor Full Stack: sistemas web, jogos e suporte de TI.</p>
+                    <p data-i18n="u44" class="rodape-sobre">Feito à mão com HTML, CSS e JavaScript puro, sem framework, publicado no GitHub Pages.</p>
+                    <p data-i18n="u45" class="rodape-status"><span class="ponto-online" aria-hidden="true"></span> Disponível para novas oportunidades</p>
+                </div>
+                <nav data-i18n-attr="u69" class="rodape-coluna" aria-label="Navegação do rodapé">
+                    <p data-i18n="u46" class="rodape-titulo">Navegação</p>
+                    <ul class="rodape-links dividido">
+                        <li><a data-i18n="u47" href="../../index.html#sobre">Sobre</a></li>
+                        <li><a data-i18n="u48" href="../../index.html#projetos">Projetos</a></li>
+                        <li><a data-i18n="u49" href="../../index.html#experiencia">Experiência</a></li>
+                        <li><a data-i18n="u50" href="../../index.html#servicos">Serviços</a></li>
+                        <li><a data-i18n="u51" href="../../index.html#contato">Contato</a></li>
+                        <li><a data-i18n="u52" href="../../index.html#inicio">Início</a></li>
+                    </ul>
+                </nav>
+                <div class="rodape-coluna">
+                    <p data-i18n="u53" class="rodape-titulo">Redes</p>
+                    <ul class="rodape-links">
+                        <li><a data-i18n="u54" href="https://github.com/MichasBaiano" target="_blank" rel="noopener">GitHub</a></li>
+                        <li><a data-i18n="u55" href="https://www.linkedin.com/in/devmichelferreira" target="_blank" rel="noopener">LinkedIn</a></li>
+                        <li><a data-i18n="u56" href="mailto:programamichel@gmail.com">E-mail</a></li>
+                        <li><a data-i18n="u57" href="https://wa.me/5586994958052" target="_blank" rel="noopener">WhatsApp</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="rodape-base">
+                <p class="rodape-direitos">© <span id="ano">2026</span> Michel Júnior · Pedro II – PI. <span data-i18n="u58">Todos os direitos reservados.</span></p>
+                <div class="rodape-stack">
+                    <span data-i18n="u59">Feito com</span>
+                    <ul data-i18n-attr="u70" aria-label="Tecnologias deste site">
+                        <li data-i18n-attr="u71" title="HTML5"><i class="devicon-html5-plain"></i></li>
+                        <li data-i18n-attr="u72" title="CSS3"><i class="devicon-css3-plain"></i></li>
+                        <li data-i18n-attr="u73" title="JavaScript"><i class="devicon-javascript-plain"></i></li>
+                        <li data-i18n-attr="u74" title="GitHub"><i class="devicon-github-original"></i></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
     </footer>
 
     <div id="imageModal" class="modal">
-        <span class="close">&times;</span>
+        <span data-i18n="u60" class="close">&times;</span>
         <img class="modal-content" id="modalImg">
         <div id="caption"></div>
     </div>
@@ -231,6 +306,11 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
 
+    <script src="../../scripts/idiomas/urna.js"></script>
+
+    <script src="../../scripts/idioma.js"></script>
+
+    <script src="../../scripts/home.js"></script>
     <script src="../../scripts/main.js"></script>
 </body>
 
