@@ -1,230 +1,661 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-BR" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
+    <title>Michel Júnior — Desenvolvedor Full Stack</title>
     <link rel="icon" type="image/png" href="./assets/img/Favicon/Favicon.png">
-    <title>Portfólio do Michel</title>
 
-    <!-- Font Awesome -->
+    <!-- Aplica o tema salvo antes de pintar a página (evita "piscar") -->
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('tema');
+                if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) { }
+            document.documentElement.classList.add('js');
+        })();
+    </script>
+
+    <!-- Fonte Inter + ícones -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css">
+
+    <link rel="stylesheet" href="style.css">
 
     <!-- Meta para compartilhar -->
     <meta name="description" content="Portfólio de Michel Júnior, Desenvolvedor Full Stack com projetos em Python, Java, Unity e mais.">
-    
     <meta property="og:title" content="Michel Júnior — Desenvolvedor Full Stack">
     <meta property="og:description" content="Conheça meus projetos, de RPGs em Unity a sistemas web com Python.">
     <meta property="og:type" content="website">
-    
-    <meta property="og:url" content="https://MichasBaiano.github.io/Meu-Portfolio/"> 
+    <meta property="og:url" content="https://MichasBaiano.github.io/Meu-Portfolio/">
     <meta property="og:image" content="https://MichasBaiano.github.io/Meu-Portfolio/assets/img/Foto-Projetos/Portfolio.png">
-
 </head>
 
 <body>
+    <a data-i18n="i1" class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-    <div class="particulas"></div>
-
-    <nav class="navegacao">
-
-        <ul class="menu">
-            <li>
-                <a href="#inicio" class="menu-link">Inicio</a>
-            </li>
-
-            <li>
-                <a href="#sobre" class="menu-link">Sobre</a>
-            </li>
-
-            <li>
-                <a href="#habilidades" class="menu-link">Habilidades</a>
-            </li>
-
-            <li>
-                <a href="#projetos" class="menu-link">Projetos</a>
-            </li>
-
-            <li>
-                <a href="#contato" class="menu-link">Contato</a>
-            </li>
-        </ul>
-
-    </nav>
-
-    <header id="inicio" class="cabecalho">
-        <img src="./assets/img/Foto-Pessoal/fotoMichel.jpeg" alt="Foto de Michel Júnior" class="foto-perfil">
-        <h1>Michel Júnior</h1>
-        <p class="cabecalho-subtitulo">Desenvolvedor Full Stack</p>
-
-        <div class="header-socials">
-            <a href="https://www.linkedin.com/in/devmichelferreira" class="social-link" target="_blank" rel="noopener">
-                <i class="fa-brands fa-linkedin"></i> LinkedIn
+    <!-- Navegação -->
+    <header class="navegacao sobre-hero" id="navegacao">
+        <div class="nav-inner">
+            <a data-i18n-attr="i150" href="#inicio" class="logo" aria-label="Início">
+                <span data-i18n="i2" class="logo-marca">MJ</span><span data-i18n="i3" class="logo-ponto">.</span>
             </a>
-            <a href="https://github.com/MichasBaiano" class="social-link" target="_blank" rel="noopener">
-                <i class="fa-brands fa-github"></i> GitHub
-            </a>
-        </div>
 
-        <div class="header-cta-row">
-            <a href="#projetos" class="btn-cta primary">Ver Projetos</a>
-            <a href="#contato" class="btn-cta secondary">Entrar em Contato</a>
+            <nav data-i18n-attr="i151" aria-label="Principal">
+                <ul class="menu" id="menu">
+                    <li><a data-i18n="i4" href="#inicio" class="menu-link">Início</a></li>
+                    <li><a data-i18n="i5" href="#sobre" class="menu-link">Sobre</a></li>
+                    <li><a data-i18n="i6" href="#projetos" class="menu-link">Projetos</a></li>
+                    <li><a data-i18n="i7" href="#experiencia" class="menu-link">Experiência</a></li>
+                    <li><a data-i18n="i261" href="#formacao" class="menu-link">Formação</a></li>
+                    <li><a data-i18n="i8" href="#servicos" class="menu-link">Serviços</a></li>
+                    <li><a data-i18n="i9" href="#contato" class="menu-link">Contato</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-acoes">
+                <div class="idiomas" role="group" aria-label="Idioma / Language">
+                    <button type="button" data-idioma="pt" aria-pressed="true" title="Português">PT</button>
+                    <button type="button" data-idioma="en" aria-pressed="false" title="English">EN</button>
+                    <button type="button" data-idioma="es" aria-pressed="false" title="Español">ES</button>
+                </div>
+                <button data-i18n-attr="i152" class="btn-icone" id="btn-tema" type="button" aria-label="Alternar tema claro/escuro">
+                    <i class="fa-solid fa-moon icone-escuro"></i>
+                    <i class="fa-solid fa-sun icone-claro"></i>
+                </button>
+                <button data-i18n-attr="i153" class="btn-icone btn-menu" id="btn-menu" type="button" aria-label="Abrir menu"
+                    aria-expanded="false" aria-controls="menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
         </div>
     </header>
 
-    <main>
-        <section id="sobre" class="sobre">
+    <main id="conteudo">
 
-            <h2 class="sobre-titulo">Sobre Mim</h2>
-            <div class="sobre-div">
-                <p class="sobre-texto">
-                    Sou um desenvolvedor apaixonado por transformar ideias complexas em realidade, seja criando um RPG
-                    com <strong>Unity</strong>, construindo um sistema web completo com <strong>Python (Flask)</strong>
-                    ou simulando uma urna eleitoral em <strong>Java</strong>.
-                </p>
-                <p class="sobre-texto">
-                    Com sólida formação técnica em Informática e cursando Análise e Desenvolvimento de Sistemas, busco
-                    minha primeira oportunidade profissional para aplicar minha experiência em projetos desafiadores e
-                    continuar aprendendo.
-                </p>
-
-                <a href="./assets/Curriculo/Curriculo - Michel.pdf" class="btn-cv" target="_blank">
-                    <i class="fa-solid fa-file-arrow-down"></i>
-                    Baixar meu CV
-                </a>
+        <!-- Hero -->
+        <section id="inicio" class="hero">
+            <!-- Rede de pontos que reage ao mouse (scripts/home.js) -->
+            <div class="hero-fundo" aria-hidden="true">
+                <span class="aurora aurora-a"></span>
+                <span class="aurora aurora-b"></span>
+                <span class="aurora aurora-c"></span>
+                <canvas id="hero-rede"></canvas>
+                <div class="hero-brilho"></div>
             </div>
 
+            <div class="container hero-conteudo">
+                <p data-i18n="i10" class="hero-saudacao">Olá, eu sou</p>
+                <h1 class="hero-nome" id="hero-nome" aria-label="Michel Júnior">Michel Júnior</h1>
+                <p class="hero-cargo">
+                    <span data-i18n="i12" class="cargo-palavra">Desenvolvedor</span> <span class="cargo-digitado" id="cargo-digitado">Full Stack</span><span class="cursor" aria-hidden="true"></span>
+                </p>
+
+                <!-- Janela de código: as abas trocam o arquivo e as linhas são "digitadas" -->
+                <div class="janela-3d">
+                <div class="janela-codigo">
+                    <div class="janela-barra">
+                        <span class="bolinha vermelha"></span><span class="bolinha amarela"></span><span class="bolinha verde"></span>
+                        <div data-i18n-attr="i154" class="janela-abas" role="tablist" aria-label="Arquivos de exemplo">
+                            <button type="button" role="tab" class="aba" data-arquivo="perfil" aria-selected="true">michel.py</button>
+                            <button type="button" role="tab" class="aba" data-arquivo="java" aria-selected="false">Urna.java</button>
+                            <button type="button" role="tab" class="aba" data-arquivo="js" aria-selected="false">contato.js</button>
+                            <button type="button" role="tab" class="aba" data-arquivo="unity" aria-selected="false">Player.cs</button>
+                            <button type="button" role="tab" class="aba" data-arquivo="flask" aria-selected="false">app.py</button>
+                        </div>
+                    </div>
+                    <pre class="janela-corpo" id="janela-corpo" aria-live="polite"><code></code></pre>
+                    <div class="janela-rodape" id="janela-rodape">Python · perfil</div>
+                </div>
+                </div>
+
+                <div class="hero-ctas">
+                    <a data-i18n="i13" href="#projetos" class="btn-pilula">Ver projetos</a>
+                    <a data-i18n="i14" href="#contato" class="btn-pilula secundario">Fale comigo</a>
+                </div>
+
+                <div class="hero-sociais">
+                    <a data-i18n-attr="i155" href="https://github.com/MichasBaiano" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a data-i18n-attr="i156" href="https://www.linkedin.com/in/devmichelferreira" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a data-i18n-attr="i157" data-cv href="./assets/Curriculo/Curriculo - Michel.pdf" target="_blank" aria-label="Currículo em PDF"><i class="fa-solid fa-file-lines"></i></a>
+                </div>
+            </div>
+
+            <a data-i18n-attr="i158" href="#sobre" class="role-baixo" aria-label="Rolar para Sobre"><i class="fa-solid fa-chevron-down"></i></a>
+        </section>
+
+        <!-- Sobre -->
+        <section id="sobre" class="secao">
+            <div class="container">
+                <div class="secao-cabecalho revelar">
+                    <span data-i18n="i15" class="secao-rotulo">Sobre mim</span>
+                    <h2 data-i18n="i16" class="secao-titulo">Prazer, eu sou o Michel</h2>
+                </div>
+
+                <div class="sobre-grid">
+                    <div class="sobre-foto revelar">
+                        <div class="foto-palco" id="foto-palco">
+                            <div class="foto-moldura">
+                                <img data-i18n-attr="i159" src="./assets/img/Foto-Pessoal/fotoMichel.jpeg" alt="Foto de Michel Júnior" class="foto-perfil">
+                                <span class="foto-reflexo" aria-hidden="true"></span>
+                            </div>
+                            <!-- A foto vira partículas: o mouse espalha, o clique explode e ela se remonta (scripts/home.js) -->
+                            <canvas class="foto-particulas" id="foto-particulas" aria-hidden="true"></canvas>
+                            <!-- Ícones das linguagens orbitando a foto -->
+                            <div class="foto-orbita" aria-hidden="true">
+                                <span style="--i:0"><i class="devicon-python-plain colored"></i></span>
+                                <span style="--i:1"><i class="devicon-java-plain colored"></i></span>
+                                <span style="--i:2"><i class="devicon-javascript-plain colored"></i></span>
+                                <span style="--i:3"><i class="devicon-csharp-plain colored"></i></span>
+                                <span style="--i:4"><i class="devicon-nodejs-plain colored"></i></span>
+                                <span style="--i:5"><i class="devicon-unity-plain"></i></span>
+                            </div>
+                        </div>
+                        <p class="foto-dica" data-i18n="i200"><i class="fa-solid fa-hand-pointer" aria-hidden="true"></i> Passe o mouse ou clique na foto</p>
+                    </div>
+
+                    <div class="sobre-direita">
+                        <div class="sobre-texto revelar">
+                            <p data-i18n="i18">
+                                Sou de Pedro II, no Piauí, e comecei a programar no <strong>curso técnico em Informática do
+                                IFPI</strong>. Foi lá que percebi que o que eu gosto mesmo é de pegar uma ideia e transformar em
+                                algo que funciona. Hoje sigo no IFPI, cursando <strong>Análise e Desenvolvimento de
+                                Sistemas</strong>.
+                            </p>
+                            <p data-i18n="i19">
+                                Fora da sala de aula, fiz <strong>estágio em informática</strong> no escritório
+                                Tiago Almeida Advocacia, onde usava IA para organizar processos e requerimentos. Hoje trabalho como
+                                <strong>desenvolvedor full stack e técnico de informática</strong> na <strong>Eureka</strong>, uma escola de reforço
+                                aqui de Pedro II: criei o site e o sistema de gestão deles e cuido da rede e dos
+                                computadores.
+                            </p>
+                            <p data-i18n="i20">
+                                Nos meus projetos gosto de misturar código e criatividade: já fiz um RPG em
+                                <strong>Unity</strong> sobre as lendas da minha cidade (que levou 2º lugar no
+                                OPALATECH IV), um sistema web em <strong>Flask</strong> e uma urna eletrônica em
+                                <strong>Java</strong>.
+                            </p>
+                        </div>
+
+                        <div class="numeros">
+                            <div class="numero-card revelar">
+                                <span data-i18n="i21" class="numero">4</span>
+                                <span data-i18n="i22" class="numero-legenda">projetos publicados</span>
+                            </div>
+                            <div class="numero-card revelar">
+                                <span class="numero"><i class="fa-solid fa-trophy"></i></span>
+                                <span data-i18n="i23" class="numero-legenda">2º lugar no OPALATECH IV</span>
+                            </div>
+                            <div class="numero-card revelar">
+                                <span data-i18n="i24" class="numero">5+</span>
+                                <span data-i18n="i25" class="numero-legenda">anos programando</span>
+                            </div>
+                            <div class="numero-card revelar">
+                                <span data-i18n="i26" class="numero">4</span>
+                                <span data-i18n="i27" class="numero-legenda">linguagens: Python, Java, JavaScript e C#</span>
+                            </div>
+                        </div>
+                        <div class="sobre-botoes revelar">
+                            <a data-i18n="i28" data-cv href="./assets/Curriculo/Curriculo - Michel.pdf" class="btn btn-primario" target="_blank"><i class="fa-solid fa-file-arrow-down"></i> Baixar CV</a>
+                            <a data-i18n="i29" href="#contato" class="btn btn-secundario">Vamos conversar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projetos -->
+        <section id="projetos" class="secao secao-alt">
+            <div class="container">
+                <div class="secao-cabecalho revelar">
+                    <span data-i18n="i30" class="secao-rotulo">Projetos</span>
+                    <h2 data-i18n="i31" class="secao-titulo">O que eu já construí</h2>
+                    <p data-i18n="i32" class="secao-intro">Jogos, sistemas web, app e desktop. Abra um projeto para ver telas, decisões e aprendizados.</p>
+                </div>
+
+                <!-- Projeto em destaque: sistema da Eureka, em uso de verdade -->
+                <article class="destaque revelar">
+                    <div class="destaque-tela">
+                        <div class="navegador-barra">
+                            <span class="bolinha vermelha"></span><span class="bolinha amarela"></span><span class="bolinha verde"></span>
+                            <span class="navegador-url"><i class="fa-solid fa-lock" aria-hidden="true"></i> eurekapedroii.com.br</span>
+                        </div>
+                        <div class="eureka-telas" id="eureka-telas">
+                            <a class="eureka-tela ativa" href="./assets/img/Eureka/site.webp" target="_blank" rel="noopener"><img src="./assets/img/Eureka/site.webp" alt="Página inicial do site da Eureka" data-i18n-attr="i272" width="1280" height="645" loading="lazy"></a>
+                            <a class="eureka-tela" href="./assets/img/Eureka/login-aluno.webp" target="_blank" rel="noopener"><img src="./assets/img/Eureka/login-aluno.webp" alt="Tela de login da Área do Aluno" data-i18n-attr="i273" width="1280" height="645" loading="lazy"></a>
+                            <a class="eureka-tela" href="./assets/img/Eureka/area-aluno.webp" target="_blank" rel="noopener"><img src="./assets/img/Eureka/area-aluno.webp" alt="Área do Aluno com as disciplinas" data-i18n-attr="i274" width="1280" height="645" loading="lazy"></a>
+                            <a class="eureka-tela" href="./assets/img/Eureka/login-equipe.webp" target="_blank" rel="noopener"><img src="./assets/img/Eureka/login-equipe.webp" alt="Tela de login do painel da equipe" data-i18n-attr="i275" width="1280" height="645" loading="lazy"></a>
+                            <a class="eureka-tela" href="./assets/img/Eureka/painel.webp" target="_blank" rel="noopener"><img src="./assets/img/Eureka/painel.webp" alt="Painel de gestão com alunos, entradas, saídas e saldo do mês" data-i18n-attr="i276" width="1280" height="645" loading="lazy"></a>
+                        </div>
+                        <div class="eureka-abas" role="tablist" aria-label="Telas do sistema da Eureka" data-i18n-attr="i277">
+                            <button type="button" class="eureka-aba ativa" data-tela="0"><i class="fa-solid fa-globe" aria-hidden="true"></i><span data-i18n="i267">Site</span></button>
+                            <button type="button" class="eureka-aba" data-tela="1"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i><span data-i18n="i268">Login do aluno</span></button>
+                            <button type="button" class="eureka-aba" data-tela="2"><i class="fa-solid fa-user-graduate" aria-hidden="true"></i><span data-i18n="i222">Área do Aluno</span></button>
+                            <button type="button" class="eureka-aba" data-tela="3"><i class="fa-solid fa-lock" aria-hidden="true"></i><span data-i18n="i269">Login da equipe</span></button>
+                            <button type="button" class="eureka-aba" data-tela="4"><i class="fa-solid fa-chart-line" aria-hidden="true"></i><span data-i18n="i270">Painel de gestão</span></button>
+                        </div>
+                    </div>
+                    <div class="destaque-info">
+                        <span class="destaque-selo"><span class="ponto-online" aria-hidden="true"></span> <span data-i18n="i225">No ar e em uso todos os dias</span></span>
+                        <h3 data-i18n="i226">Eureka: site e sistema de gestão escolar</h3>
+                        <p data-i18n="i227">Criei sozinho, do zero, o site e o sistema que a Eureka usa no dia a dia: da matrícula do aluno ao caixa da escola. É o meu projeto mais completo, com usuários reais.</p>
+                        <ul class="destaque-lista">
+                            <li><i class="fa-solid fa-globe" aria-hidden="true"></i><span data-i18n="i228">Site público para os pais conhecerem a escola e falarem no WhatsApp</span></li>
+                            <li><i class="fa-solid fa-user-graduate" aria-hidden="true"></i><span data-i18n="i229">Área do Aluno com videoaulas e PDFs por disciplina</span></li>
+                            <li><i class="fa-solid fa-users-gear" aria-hidden="true"></i><span data-i18n="i230">Painéis separados para administração, secretaria e RH</span></li>
+                            <li><i class="fa-solid fa-cash-register" aria-hidden="true"></i><span data-i18n="i231">Matrículas, caixa, mensalidades em atraso e relatórios em PDF</span></li>
+                        </ul>
+                        <ul class="tecnologias" aria-label="Tecnologias usadas" data-i18n-attr="i232">
+                            <li><i class="devicon-nodejs-plain colored" aria-hidden="true"></i><span>Node.js</span></li>
+                            <li><i class="devicon-express-original" aria-hidden="true"></i><span>Express</span></li>
+                            <li><img src="./assets/img/Tecnologias/ejs.svg" alt="" width="16" height="16"><span>EJS</span></li>
+                            <li><i class="devicon-postgresql-plain colored" aria-hidden="true"></i><span>PostgreSQL</span></li>
+                            <li><i class="devicon-tailwindcss-original colored" aria-hidden="true"></i><span>Tailwind CSS</span></li>
+                            <li><i class="devicon-docker-plain colored" aria-hidden="true"></i><span>Docker</span></li>
+                        </ul>
+                        <div class="destaque-acoes">
+                            <a href="https://eurekapedroii.com.br" class="btn-pilula claro" target="_blank" rel="noopener"><span data-i18n="i233">Ver o site no ar</span> <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                            <a href="#experiencia" class="btn-pilula contorno" data-i18n="i234">Como foi o trabalho</a>
+                        </div>
+                    </div>
+                </article>
+
+                <div class="carrossel">
+                    <div class="carrossel-controles revelar">
+                        <p class="carrossel-status" id="carrossel-status" aria-live="polite">Mostrando 1–2 de 4</p>
+                        <a data-i18n="i33" href="https://github.com/MichasBaiano" class="carrossel-github" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Mais no GitHub</a>
+                        <div class="carrossel-botoes">
+                            <button data-i18n-attr="i160" type="button" class="btn-seta" id="carrossel-ant" aria-label="Projetos anteriores"><i class="fa-solid fa-chevron-left"></i></button>
+                            <button data-i18n-attr="i161" type="button" class="btn-seta" id="carrossel-prox" aria-label="Próximos projetos"><i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                    <div data-i18n-attr="i162" class="carrossel-trilho" id="carrossel-trilho" tabindex="0" aria-label="Projetos">
+                        <article class="card-projeto">
+                            <div class="navegador-barra">
+                                <span class="bolinha vermelha"></span><span class="bolinha amarela"></span><span class="bolinha verde"></span>
+                                <span data-i18n="i34" class="navegador-url">github.com/MichasBaiano/Brilho-Perdido</span><span data-i18n="i35" class="card-selo">Premiado</span>
+                            </div>
+                            <a data-i18n-attr="i163" href="./projetos/brilhoperdido/brilhoperdido.html" class="card-midia" aria-label="Ver projeto: Brilho Perdido">
+                                <img data-i18n-attr="i164" src="./assets/img/Foto-Projetos/brilho perdido.jpeg" alt="Tela do projeto Brilho Perdido" loading="lazy">
+                                <div class="card-sobreposicao">
+                                    <p data-i18n="i36" class="card-meta">01 / 04 · Jogo · Unity</p>
+                                    <h3 data-i18n="i37" class="card-titulo">Brilho Perdido</h3>
+                                    <div class="card-linha">
+                                        <p data-i18n="i38" class="card-descricao">RPG 2D inspirado nas lendas de Pedro II, 2º lugar no OPALATECH IV.</p>
+                                        <span data-i18n="i39" class="card-abrir">Ver projeto <i class="fa-solid fa-arrow-right"></i></span>
+                                    </div>
+                                </div>
+                            </a>
+                        </article>
+
+                        <article class="card-projeto">
+                            <div class="navegador-barra">
+                                <span class="bolinha vermelha"></span><span class="bolinha amarela"></span><span class="bolinha verde"></span>
+                                <span data-i18n="i40" class="navegador-url">github.com/sidnasc/capelao.bet</span>
+                            </div>
+                            <a data-i18n-attr="i165" href="./projetos/capelaobet/capelaobet.html" class="card-midia" aria-label="Ver projeto: Capelão Bet">
+                                <img data-i18n-attr="i166" src="./assets/img/Foto-Projetos/capelaobet.jpeg" alt="Tela do projeto Capelão Bet" loading="lazy">
+                                <div class="card-sobreposicao">
+                                    <p data-i18n="i41" class="card-meta">02 / 04 · Web · Python/Flask</p>
+                                    <h3 data-i18n="i42" class="card-titulo">Capelão Bet</h3>
+                                    <div class="card-linha">
+                                        <p data-i18n="i43" class="card-descricao">Simulador educacional de apostas com MVC, login e painel de administração.</p>
+                                        <span data-i18n="i44" class="card-abrir">Ver projeto <i class="fa-solid fa-arrow-right"></i></span>
+                                    </div>
+                                </div>
+                            </a>
+                        </article>
+
+                        <article class="card-projeto">
+                            <div class="navegador-barra">
+                                <span class="bolinha vermelha"></span><span class="bolinha amarela"></span><span class="bolinha verde"></span>
+                                <span data-i18n="i45" class="navegador-url">figma.com/fretesP2</span>
+                            </div>
+                            <a data-i18n-attr="i167" href="./projetos/fazfrete/fazfrete.html" class="card-midia" aria-label="Ver projeto: Faz Frete">
+                                <img data-i18n-attr="i168" src="./assets/img/Foto-Projetos/fazfrete.png" alt="Tela do projeto Faz Frete" loading="lazy">
+                                <div class="card-sobreposicao">
+                                    <p data-i18n="i46" class="card-meta">03 / 04 · Mobile · Produto</p>
+                                    <h3 data-i18n="i47" class="card-titulo">Faz Frete</h3>
+                                    <div class="card-linha">
+                                        <p data-i18n="i48" class="card-descricao">App para organizar fretes e transporte de cargas e passageiros na região.</p>
+                                        <span data-i18n="i49" class="card-abrir">Ver projeto <i class="fa-solid fa-arrow-right"></i></span>
+                                    </div>
+                                </div>
+                            </a>
+                        </article>
+
+                        <article class="card-projeto">
+                            <div class="navegador-barra">
+                                <span class="bolinha vermelha"></span><span class="bolinha amarela"></span><span class="bolinha verde"></span>
+                                <span data-i18n="i50" class="navegador-url">github.com/RecantoDoJohn/ProjetoUrnaEletronica</span>
+                            </div>
+                            <a data-i18n-attr="i169" href="./projetos/urnaeleitoral/urna.html" class="card-midia" aria-label="Ver projeto: Urna Eletrônica">
+                                <img data-i18n-attr="i170" src="./assets/img/Foto-Projetos/urna.jpeg" alt="Tela do projeto Urna Eletrônica" loading="lazy">
+                                <div class="card-sobreposicao">
+                                    <p data-i18n="i51" class="card-meta">04 / 04 · Desktop · Java</p>
+                                    <h3 data-i18n="i52" class="card-titulo">Urna Eletrônica</h3>
+                                    <div class="card-linha">
+                                        <p data-i18n="i53" class="card-descricao">Simulação da urna brasileira em Java Swing, aplicando POO de ponta a ponta.</p>
+                                        <span data-i18n="i54" class="card-abrir">Ver projeto <i class="fa-solid fa-arrow-right"></i></span>
+                                    </div>
+                                </div>
+                            </a>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experiência -->
+        <section id="experiencia" class="secao">
+            <div class="container">
+                <div class="secao-cabecalho revelar">
+                    <span data-i18n="i55" class="secao-rotulo">Experiência</span>
+                    <h2 data-i18n="i56" class="secao-titulo">Onde eu já trabalhei</h2>
+                </div>
+
+                <ol class="linha-tempo">
+                    <li class="marco revelar">
+                        <div class="marco-logo">
+                            <img data-i18n-attr="i171" src="./assets/img/Empresas/eureka-icone.webp" alt="Logo da Eureka" loading="lazy">
+                        </div>
+                        <div class="marco-conteudo">
+                            <div class="marco-topo">
+                                <h3 data-i18n="i57">Desenvolvedor Full Stack</h3>
+                                <span data-i18n="i58" class="marco-data">mar/2026 — dez/2026</span>
+                            </div>
+                            <p data-i18n="i59" class="marco-local"><span class="marco-contrato">Contrato</span>Eureka – Reforço Escolar · Pedro II, PI · <a href="https://eurekapedroii.com.br" target="_blank" rel="noopener">eurekapedroii.com.br <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
+                            <ul class="marco-topicos">
+                                <li data-i18n="i60">Criei do zero o site da Eureka e um sistema de gestão da escola, com acesso separado para administração, secretaria e RH.</li>
+                                <li data-i18n="i61">Matrícula de alunos e responsáveis, controle de caixa com relatórios em PDF e uma visão geral com mensalidades a vencer e em atraso.</li>
+                                <li data-i18n="i62">Área do Aluno com login próprio, onde cada aluno assiste às videoaulas e baixa os PDFs das suas disciplinas.</li>
+                                <li data-i18n="i63">Coloquei tudo no ar em servidor próprio, com login seguro e limite de tentativas, e sigo cuidando da manutenção e das melhorias.</li>
+                            </ul>
+                            <ul data-i18n-attr="i172" class="tecnologias" aria-label="Tecnologias usadas">
+                                <li><i class="devicon-nodejs-plain colored" aria-hidden="true"></i><span data-i18n="i64">Node.js</span></li>
+                                <li><i class="devicon-express-original" aria-hidden="true"></i><span data-i18n="i65">Express</span></li>
+                                <li><img src="./assets/img/Tecnologias/ejs.svg" alt="" width="16" height="16"><span data-i18n="i66">EJS</span></li>
+                                <li><i class="devicon-postgresql-plain colored" aria-hidden="true"></i><span data-i18n="i67">PostgreSQL</span></li>
+                                <li><i class="devicon-sequelize-plain colored" aria-hidden="true"></i><span data-i18n="i68">Sequelize</span></li>
+                                <li><i class="devicon-javascript-plain colored" aria-hidden="true"></i><span data-i18n="i69">JavaScript</span></li>
+                                <li><i class="devicon-tailwindcss-original colored" aria-hidden="true"></i><span data-i18n="i70">Tailwind CSS</span></li>
+                                <li><i class="devicon-jwt-plain colored" aria-hidden="true"></i><span data-i18n="i71">JWT</span></li>
+                                <li><i class="fa-solid fa-file-pdf" aria-hidden="true"></i><span data-i18n="i72">jsPDF</span></li>
+                                <li><i class="devicon-docker-plain colored" aria-hidden="true"></i><span data-i18n="i73">Docker</span></li>
+                                <li><i class="devicon-nginx-original colored" aria-hidden="true"></i><span data-i18n="i74">Nginx</span></li>
+                                <li><i class="devicon-ubuntu-plain colored" aria-hidden="true"></i><span data-i18n="i75">Ubuntu</span></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="marco revelar">
+                        <div class="marco-logo">
+                            <img data-i18n-attr="i173" src="./assets/img/Empresas/eureka-icone.webp" alt="Logo da Eureka" loading="lazy">
+                        </div>
+                        <div class="marco-conteudo">
+                            <div class="marco-topo">
+                                <h3 data-i18n="i76">Técnico de Informática</h3>
+                                <span data-i18n="i77" class="marco-data">mar/2026 — dez/2026</span>
+                            </div>
+                            <p data-i18n="i78" class="marco-local"><span class="marco-contrato">Contrato</span>Eureka – Reforço Escolar · Pedro II, PI</p>
+                            <ul class="marco-topicos">
+                                <li data-i18n="i79">Responsável pela parte de TI da escola: computadores, impressoras e rede.</li>
+                                <li data-i18n="i80">Montagem, configuração e manutenção da rede local e do Wi-Fi.</li>
+                                <li data-i18n="i81">Formatação, instalação de programas e suporte à equipe no dia a dia.</li>
+                            </ul>
+                            <ul data-i18n-attr="i174" class="tecnologias" aria-label="Tecnologias usadas">
+                                <li><i class="devicon-windows11-original colored" aria-hidden="true"></i><span data-i18n="i82">Windows</span></li>
+                                <li><i class="fa-solid fa-network-wired" aria-hidden="true"></i><span data-i18n="i83">Redes</span></li>
+                                <li><i class="fa-solid fa-wifi" aria-hidden="true"></i><span data-i18n="i84">Wi-Fi</span></li>
+                                <li><i class="fa-solid fa-microchip" aria-hidden="true"></i><span data-i18n="i85">Hardware</span></li>
+                                <li><i class="fa-solid fa-print" aria-hidden="true"></i><span data-i18n="i86">Impressoras</span></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="marco revelar">
+                        <div class="marco-logo">
+                            <img data-i18n-attr="i175" src="./assets/img/Empresas/tiago-almeida-icone.webp" alt="Logo do escritório Tiago Almeida" loading="lazy">
+                        </div>
+                        <div class="marco-conteudo">
+                            <div class="marco-topo">
+                                <h3 data-i18n="i87">Estagiário em Informática</h3>
+                                <span data-i18n="i88" class="marco-data">set/2024 — jun/2025</span>
+                            </div>
+                            <p data-i18n="i89" class="marco-local"><span class="marco-contrato">Contrato de estágio</span>Tiago Almeida – Advocacia e Consultoria Jurídica · Pedro II, PI</p>
+                            <ul class="marco-topicos">
+                                <li data-i18n="i90">Organizava processos e requerimentos do escritório usando IA para agilizar o trabalho.</li>
+                                <li data-i18n="i91">Protocolo e acompanhamento de processos em sistemas governamentais, dentro dos prazos.</li>
+                                <li data-i18n="i92">Suporte aos computadores e à equipe no dia a dia.</li>
+                            </ul>
+                            <ul data-i18n-attr="i176" class="tecnologias" aria-label="Tecnologias usadas">
+                                <li><img src="./assets/img/Tecnologias/openai.svg" alt="" width="16" height="16"><span data-i18n="i93">ChatGPT</span></li>
+                                <li><img src="./assets/img/Tecnologias/gemini-color.svg" alt="" width="16" height="16"><span data-i18n="i94">Gemini</span></li>
+                                <li><i class="fa-solid fa-file-word" aria-hidden="true"></i><span data-i18n="i95">Pacote Office</span></li>
+                                <li><i class="fa-solid fa-landmark" aria-hidden="true"></i><span data-i18n="i96">Sistemas do governo</span></li>
+                                <li><i class="fa-solid fa-headset" aria-hidden="true"></i><span data-i18n="i97">Suporte técnico</span></li>
+                            </ul>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Formação -->
+        <section id="formacao" class="secao secao-alt">
+            <div class="container">
+                <div class="secao-cabecalho revelar">
+                    <span class="secao-rotulo" data-i18n="i240">Formação</span>
+                    <h2 class="secao-titulo" data-i18n="i241">Onde eu estudei</h2>
+                </div>
+
+                <ol class="linha-tempo">
+                    <li class="marco revelar">
+                        <div class="marco-logo marco-logo-if"><img data-i18n-attr="i265" src="./assets/img/Instituicoes/if.svg" alt="Instituto Federal do Piauí" loading="lazy"></div>
+                        <div class="marco-conteudo">
+                            <div class="marco-topo">
+                                <h3 data-i18n="i242">Análise e Desenvolvimento de Sistemas</h3>
+                                <span class="marco-data" data-i18n="i243">jan/2024 — ago/2026</span>
+                            </div>
+                            <p class="marco-local" data-i18n="i244"><span class="marco-contrato">Curso superior</span>IFPI – Instituto Federal do Piauí · Campus Pedro II</p>
+                            <ul class="marco-topicos">
+                                <li data-i18n="i245">Foi no curso superior que nasceram os projetos deste portfólio: o jogo Brilho Perdido, o Capelão Bet, a Urna Eletrônica e o Faz Frete.</li>
+                                <li data-i18n="i246">Todos feitos em equipe: dividíamos as tarefas, versionávamos o código no GitHub e apresentávamos o resultado para a turma e em eventos.</li>
+                                <li data-i18n="i247">Aprofundei back-end, banco de dados, orientação a objetos, levantamento de requisitos e modelagem com diagramas UML.</li>
+                            </ul>
+                            <ul class="tecnologias" aria-label="Tecnologias usadas" data-i18n-attr="i248">
+                                <li><i class="devicon-python-plain colored" aria-hidden="true"></i><span>Python · Flask</span></li>
+                                <li><i class="devicon-java-plain colored" aria-hidden="true"></i><span>Java · Swing</span></li>
+                                <li><i class="devicon-csharp-plain colored" aria-hidden="true"></i><span>C# · Unity</span></li>
+                                <li><i class="devicon-react-original colored" aria-hidden="true"></i><span>React Native</span></li>
+                                <li><i class="devicon-figma-plain colored" aria-hidden="true"></i><span>Figma</span></li>
+                                <li><i class="devicon-sqlite-plain colored" aria-hidden="true"></i><span>SQLite</span></li>
+                                <li><i class="devicon-github-original" aria-hidden="true"></i><span>GitHub</span></li>
+                                <li><i class="fa-solid fa-people-group" aria-hidden="true"></i><span data-i18n="i249">Trabalho em equipe</span></li>
+                            </ul>
+                            <p class="diploma pendente"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> <span data-i18n="i263">Diploma: ainda não tenho</span></p>
+                        </div>
+                    </li>
+                    <li class="marco revelar">
+                        <div class="marco-logo marco-logo-if"><img data-i18n-attr="i266" src="./assets/img/Instituicoes/if.svg" alt="Instituto Federal do Piauí" loading="lazy"></div>
+                        <div class="marco-conteudo">
+                            <div class="marco-topo">
+                                <h3 data-i18n="i250">Técnico em Informática</h3>
+                                <span class="marco-data" data-i18n="i251">jan/2021 — dez/2023</span>
+                            </div>
+                            <p class="marco-local" data-i18n="i252"><span class="marco-contrato">Curso técnico</span>IFPI – Instituto Federal do Piauí · Campus Pedro II</p>
+                            <ul class="marco-topicos">
+                                <li data-i18n="i253">Hardware na prática: montagem, manutenção e formatação de computadores e instalação de sistemas.</li>
+                                <li data-i18n="i254">Redes de computadores: cabeamento, configuração e solução de problemas.</li>
+                                <li data-i18n="i255">Meu primeiro contato com programação: lógica, algoritmos e os primeiros sistemas, que me fizeram escolher a área.</li>
+                            </ul>
+                            <ul class="tecnologias" aria-label="Tecnologias usadas" data-i18n-attr="i256">
+                                <li><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i><span data-i18n="i257">Montagem e manutenção</span></li>
+                                <li><i class="fa-solid fa-microchip" aria-hidden="true"></i><span>Hardware</span></li>
+                                <li><i class="fa-solid fa-network-wired" aria-hidden="true"></i><span data-i18n="i258">Redes</span></li>
+                                <li><i class="fa-solid fa-code" aria-hidden="true"></i><span data-i18n="i259">Lógica de programação</span></li>
+                                <li><i class="fa-solid fa-diagram-project" aria-hidden="true"></i><span data-i18n="i260">Algoritmos</span></li>
+                            </ul>
+                            <a class="diploma" href="./assets/Diplomas/diploma-tecnico.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-award" aria-hidden="true"></i> <span data-i18n="i264">Ver diploma</span> <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Serviços -->
+        <section id="servicos" class="secao">
+            <div class="container">
+                <div class="secao-cabecalho revelar">
+                    <span data-i18n="i98" class="secao-rotulo">Serviços</span>
+                    <h2 data-i18n="i99" class="secao-titulo">Como posso te ajudar</h2>
+                    <p data-i18n="i100" class="secao-intro">Do código ao computador funcionando: estes são os trabalhos que eu faço.</p>
+                </div>
+                <ul class="servicos-grid">
+                    <li class="servico-card revelar">
+                        <span class="servico-icone"><i class="fa-solid fa-display"></i></span>
+                        <h3 data-i18n="i101">Sites e landing pages</h3>
+                        <p data-i18n="i102">Páginas rápidas, responsivas e bonitas para apresentar você ou o seu negócio.</p>
+                    </li>
+                    <li class="servico-card revelar">
+                        <span class="servico-icone"><i class="fa-solid fa-server"></i></span>
+                        <h3 data-i18n="i103">Sistemas web</h3>
+                        <p data-i18n="i104">Aplicações em Python com Flask e banco de dados: cadastro, login e painel de administração.</p>
+                    </li>
+                    <li class="servico-card revelar">
+                        <span class="servico-icone"><i class="fa-solid fa-gears"></i></span>
+                        <h3 data-i18n="i105">Automação de tarefas</h3>
+                        <p data-i18n="i106">Scripts que tiram o trabalho repetitivo das suas mãos, de planilhas a rotinas do dia a dia.</p>
+                    </li>
+                    <li class="servico-card revelar">
+                        <span class="servico-icone"><i class="fa-solid fa-screwdriver-wrench"></i></span>
+                        <h3 data-i18n="i107">Suporte técnico e manutenção</h3>
+                        <p data-i18n="i108">Formatação, configuração de rede, impressoras e manutenção de computadores.</p>
+                    </li>
+                    <li class="servico-card revelar">
+                        <span class="servico-icone"><i class="fa-solid fa-gamepad"></i></span>
+                        <h3 data-i18n="i109">Jogos e protótipos em Unity</h3>
+                        <p data-i18n="i110">Jogos 2D e protótipos interativos em C#, da ideia à versão jogável.</p>
+                    </li>
+                    <li class="servico-card revelar">
+                        <span class="servico-icone"><i class="fa-solid fa-mobile-screen"></i></span>
+                        <h3 data-i18n="i111">Protótipos de apps</h3>
+                        <p data-i18n="i112">Telas e fluxos de aplicativos no Figma, prontos para virar produto.</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Contato -->
+        <section id="contato" class="secao secao-alt">
+            <div class="container">
+                <div class="secao-cabecalho revelar">
+                    <span data-i18n="i113" class="secao-rotulo">Contato</span>
+                    <h2 data-i18n="i114" class="secao-titulo">Vamos conversar?</h2>
+                    <p data-i18n="i115" class="secao-intro">Tem uma vaga, um projeto ou só quer trocar uma ideia? Escolha o canal que preferir.</p>
+                </div>
+
+                <div class="contato-grid">
+                    <div class="contato-direto revelar">
+                        <ul class="canais">
+                            <li><a class="canal" href="mailto:programamichel@gmail.com">
+                                <span class="canal-icone"><i class="fa-solid fa-envelope"></i></span>
+                                <span class="canal-texto"><strong data-i18n="i116">E-mail</strong><span data-i18n="i117">programamichel@gmail.com</span></span>
+                                <i class="fa-solid fa-arrow-up-right-from-square canal-seta"></i></a></li>
+                            <li><a class="canal" href="https://wa.me/5586994958052" target="_blank" rel="noopener">
+                                <span class="canal-icone"><i class="fa-brands fa-whatsapp"></i></span>
+                                <span class="canal-texto"><strong data-i18n="i118">WhatsApp</strong><span data-i18n="i119">(86) 99495-8052</span></span>
+                                <i class="fa-solid fa-arrow-up-right-from-square canal-seta"></i></a></li>
+                            <li><a class="canal" href="https://www.linkedin.com/in/devmichelferreira" target="_blank" rel="noopener">
+                                <span class="canal-icone"><i class="fa-brands fa-linkedin-in"></i></span>
+                                <span class="canal-texto"><strong data-i18n="i120">LinkedIn</strong><span data-i18n="i121">linkedin.com/in/devmichelferreira</span></span>
+                                <i class="fa-solid fa-arrow-up-right-from-square canal-seta"></i></a></li>
+                            <li><a class="canal" href="https://github.com/MichasBaiano" target="_blank" rel="noopener">
+                                <span class="canal-icone"><i class="fa-brands fa-github"></i></span>
+                                <span class="canal-texto"><strong data-i18n="i122">GitHub</strong><span data-i18n="i123">github.com/MichasBaiano</span></span>
+                                <i class="fa-solid fa-arrow-up-right-from-square canal-seta"></i></a></li>
+                        </ul>
+
+                        <div class="curriculos">
+                            <p data-i18n="i124" class="curriculos-titulo"><i class="fa-solid fa-file-lines"></i> Currículo</p>
+                            <div class="curriculos-botoes">
+                                <a data-i18n="i125" class="cv-idioma" href="./assets/Curriculo/Curriculo - Michel.pdf" target="_blank"><span class="cv-sigla">PT</span> Português</a>
+                                <a data-i18n="i126" class="cv-idioma" href="./assets/Curriculo/Curriculo - Michel - EN.pdf" target="_blank"><span class="cv-sigla">EN</span> English</a>
+                                <a data-i18n="i127" class="cv-idioma" href="./assets/Curriculo/Curriculo - Michel - ES.pdf" target="_blank"><span class="cv-sigla">ES</span> Español</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="formulario" class="formulario-contato revelar" onsubmit="enviarWhatsapp(event)">
+                        <p data-i18n="i128" class="form-titulo">Ou me mande uma mensagem rápida</p>
+                        <div class="grupo-form">
+                            <label data-i18n="i129" for="nome">Seu nome</label>
+                            <input data-i18n-attr="i177" class="campo-form" id="nome" placeholder="Como posso te chamar?" required>
+                        </div>
+                        <div class="grupo-form">
+                            <label data-i18n="i130" for="mensagem">Mensagem</label>
+                            <textarea data-i18n-attr="i178" class="campo-form textarea" id="mensagem" rows="5" placeholder="Escreva sua mensagem..." required></textarea>
+                        </div>
+                        <button data-i18n="i131" type="submit" class="btn btn-primario btn-largo"><i class="fa-brands fa-whatsapp"></i> Enviar pelo WhatsApp</button>
+                    </form>
+                </div>
+            </div>
         </section>
     </main>
 
-    <section id="habilidades" class="habilidades">
-        <h2 class="habilidades-titulo">Minhas Habilidades (Tech Stack)</h2>
-        <div class="habilidades-grid">
-
-            <div class="habilidade-card">
-                <i class="fa-brands fa-python"></i>
-                <h3>Python</h3>
-                <p>Flask, MVC</p>
+    <footer class="rodape">
+        <div class="container">
+            <div class="rodape-topo">
+                <div class="rodape-intro">
+                    <p data-i18n="i132" class="rodape-nome">Michel Júnior<span>.</span></p>
+                    <p data-i18n="i133" class="rodape-frase">Desenvolvedor Full Stack: sistemas web, jogos e suporte de TI.</p>
+                    <p data-i18n="i134" class="rodape-sobre">Feito à mão com HTML, CSS e JavaScript puro, sem framework, publicado no GitHub Pages.</p>
+                    <p data-i18n="i135" class="rodape-status"><span class="ponto-online" aria-hidden="true"></span> Disponível para novas oportunidades</p>
+                </div>
+                <nav data-i18n-attr="i179" class="rodape-coluna" aria-label="Navegação do rodapé">
+                    <p data-i18n="i136" class="rodape-titulo">Navegação</p>
+                    <ul class="rodape-links dividido">
+                        <li><a data-i18n="i137" href="#sobre">Sobre</a></li>
+                        <li><a data-i18n="i138" href="#projetos">Projetos</a></li>
+                        <li><a data-i18n="i139" href="#experiencia">Experiência</a></li>
+                        <li><a data-i18n="i262" href="#formacao">Formação</a></li>
+                        <li><a data-i18n="i140" href="#servicos">Serviços</a></li>
+                        <li><a data-i18n="i141" href="#contato">Contato</a></li>
+                        <li><a data-i18n="i142" href="#inicio">Início</a></li>
+                    </ul>
+                </nav>
+                <div class="rodape-coluna">
+                    <p data-i18n="i143" class="rodape-titulo">Redes</p>
+                    <ul class="rodape-links">
+                        <li><a data-i18n="i144" href="https://github.com/MichasBaiano" target="_blank" rel="noopener">GitHub</a></li>
+                        <li><a data-i18n="i145" href="https://www.linkedin.com/in/devmichelferreira" target="_blank" rel="noopener">LinkedIn</a></li>
+                        <li><a data-i18n="i146" href="mailto:programamichel@gmail.com">E-mail</a></li>
+                        <li><a data-i18n="i147" href="https://wa.me/5586994958052" target="_blank" rel="noopener">WhatsApp</a></li>
+                    </ul>
+                </div>
             </div>
-            <div class="habilidade-card">
-                <i class="fa-brands fa-java"></i>
-                <h3>Java</h3>
-                <p>POO, Java Swing</p>
-            </div>
-            <div class="habilidade-card">
-                <i class="fa-solid fa-code"></i>
-                <h3>C#</h3>
-                <p>Unity Scripts</p>
-            </div>
-            <div class="habilidade-card">
-                <i class="fa-brands fa-html5"></i>
-                <h3>HTML5</h3>
-                <p>Semântica, SEO</p>
-            </div>
-            <div class="habilidade-card">
-                <i class="fa-brands fa-css3-alt"></i>
-                <h3>CSS3</h3>
-                <p>Responsividade</p>
-            </div>
-            <div class="habilidade-card">
-                <i class="fa-brands fa-unity"></i>
-                <h3>Unity</h3>
-                <p>Game Development</p>
-            </div>
-            <div class="habilidade-card">
-                <i class="fa-solid fa-database"></i>
-                <h3>Bancos de Dados</h3>
-                <p>SQLite, PostgreSQL</p>
-            </div>
-            <div class="habilidade-card">
-                <i class="fa-brands fa-react"></i>
-                <h3>Aprendendo</h3>
-                <p>React Native, Node.js</p>
-            </div>
-        </div>
-    </section>
-
-    <section class="projeto" id="projetos">
-
-        <h2 class="projeto-titulo">Meus Projetos</h2>
-        <div class="projeto-div">
-
-            <div class="projeto-card">
-                <a href="./projetos/brilhoperdido/brilhoperdido.html">
-                    <img src="./assets/img/Foto-Projetos/brilho perdido.jpeg" alt="Projeto 1" class="projeto-imagem">
-                    <div class="projeto-div-textos">
-                        <h3 class="info-projeto">Brilho Perdido</h3>
-                        <p class="paragrafo-projeto">Brilho Perdido é um RPG ambientado em fases misteriosas que
-                            exploram a cidade de Pedro II e suas lendas. A jornada leva o jogador por caminhos
-                            repletos de mitologia, segredos e desafios únicos, fundindo cultura local com elementos
-                            de fantasia e ação.</p>
-                    </div>
-                </a>
-            </div>
-
-            <div class="projeto-card">
-                <a href="./projetos/capelaobet/capelaobet.html">
-                    <img src="./assets/img/Foto-Projetos/capelaobet.jpeg" alt="Projeto 2" class="projeto-imagem">
-                    <div class="projeto-div-textos">
-                        <h3 class="info-projeto">Capelão Bet</h3>
-                        <p class="paragrafo-projeto">Aplicação web capelao.bet, que simula um sistema de apostas em
-                            eventos esportivos e no tradicional jogo do bicho. O projeto foi estruturado seguindo o
-                            padrão MVC, utilizando Python com o framework Flask e banco de dados SQLite.</p>
-                    </div>
-                </a>
-            </div>
-
-            <div class="projeto-card">
-                <a href="./projetos/fazfrete/fazfrete.html">
-                    <img src="./assets/img/Foto-Projetos/fazfrete.png" alt="Projeto 3" class="projeto-imagem">
-                    <div class="projeto-div-textos">
-                        <h3 class="info-projeto">Faz Frete</h3>
-                        <p class="paragrafo-projeto">O Faz Frete é um aplicativo mobile planejado para otimizar o
-                            gerenciamento de fretes e o transporte de passageiros e mercadorias em Pedro II/PI e
-                            região.</p>
-                    </div>
-                </a>
-            </div>
-
-
-            <div class="projeto-card">
-                <a href="./projetos/urnaeleitoral/urna.html">
-                    <img src="./assets/img/Foto-Projetos/urna.jpeg" alt="Projeto 4" class="projeto-imagem">
-                    <div class="projeto-div-textos">
-                        <h3 class="info-projeto">Urna Eletrônica</h3>
-                        <p class="paragrafo-projeto">Este projeto foi desenvolvido como trabalho final da disciplina
-                            de Programação Orientada a Objetos, com o objetivo de simular o funcionamento de uma
-                            urna eleitoral brasileira usando Java, tanto do ponto de vista visual quanto funcional.
-                        </p>
-                    </div>
-                </a>
+            <div class="rodape-base">
+                <p class="rodape-direitos">© <span id="ano">2026</span> Michel Júnior · Pedro II – PI. <span data-i18n="i148">Todos os direitos reservados.</span></p>
+                <div class="rodape-stack">
+                    <span data-i18n="i149">Feito com</span>
+                    <ul data-i18n-attr="i180" aria-label="Tecnologias deste site">
+                        <li data-i18n-attr="i181" title="HTML5"><i class="devicon-html5-plain"></i></li>
+                        <li data-i18n-attr="i182" title="CSS3"><i class="devicon-css3-plain"></i></li>
+                        <li data-i18n-attr="i183" title="JavaScript"><i class="devicon-javascript-plain"></i></li>
+                        <li data-i18n-attr="i184" title="GitHub"><i class="devicon-github-original"></i></li>
+                    </ul>
+                </div>
             </div>
         </div>
-    </section>
-
-    <section class="contato" id="contato">
-
-        <h2 class="contato-titulo">Entre em Contato</h2>
-        <form action="" id="formulario" class="formulario-contato" onsubmit="enviarWhatsapp(event)">
-            <div class="grupo-form">
-                <label for="nome" class="sr-only">Nome</label>
-                <input placeholder="Nome" class="campo-form" id="nome" required>
-            </div>
-            <div class="grupo-form">
-                <label for="mensagem" class="sr-only">Digite sua Mensagem</label>
-                <textarea class="campo-form textarea" placeholder="Digite sua Mensagem" rows="6" id="mensagem"
-                    required></textarea>
-            </div>
-
-            <button type="submit" class="botao-form">Enviar via Whatsapp</button>
-        </form>
-
-    </section>
-
-    <footer class="footer">
-        <p>© 2025 Michel Júnior — Todos os direitos reservados.</p>
     </footer>
+
+    <script src="./scripts/idiomas/home.js"></script>
+
+    <script src="./scripts/idioma.js"></script>
 
     <script src="./scripts/home.js"></script>
 </body>
