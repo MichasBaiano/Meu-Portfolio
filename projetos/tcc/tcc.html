@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>TCC: risco de brucelose bovina com machine learning — Projetos</title>
+    <link rel="icon" type="image/png" href="../../assets/img/Favicon/Favicon.png">
+
+    <!-- Aplica o tema salvo antes de pintar a página -->
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('tema');
+                if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) { }
+            document.documentElement.classList.add('js');
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css">
+
+    <!-- CSS principal -->
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../../projeto-template.css">
+
+    <!-- Utilizando icons do Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- CSS do Owl Carousel -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+
+    <!-- Meta para compartilhar -->
+    <meta name="description" content="TCC de Michel Júnior no IFPI: modelos de machine learning para prever o risco de brucelose bovina no Nordeste. Aprovado com nota 9,8.">
+    
+    <meta property="og:title" content="TCC: risco de brucelose bovina com machine learning">
+    <meta property="og:description" content="Quatro modelos comparados em 19.736 registros de municípios do Nordeste. Aprovado com nota 9,8.">
+    <meta property="og:type" content="website">
+
+    <meta property="og:url" content="https://MichasBaiano.github.io/Meu-Portfolio/projetos/tcc/tcc.html"> 
+    <meta property="og:image" content="https://MichasBaiano.github.io/Meu-Portfolio/assets/img/Foto-Projetos/tcc.png">
+  
+    <style>
+        .header-bg {
+            background: var(--gradiente);
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="particulas" aria-hidden="true"></div>
+
+    <header class="navegacao" id="navegacao">
+        <div class="nav-inner">
+            <a data-i18n-attr="t58" href="../../index.html" class="logo" aria-label="Início">
+                <span data-i18n="t1" class="logo-marca">MJ</span><span data-i18n="t2" class="logo-ponto">.</span>
+            </a>
+            <nav data-i18n-attr="t59" aria-label="Principal">
+                <ul class="menu" id="menu">
+                    <li><a data-i18n="t3" href="../../index.html" class="menu-link">Início</a></li>
+                    <li><a data-i18n="t4" href="../../index.html#sobre" class="menu-link">Sobre</a></li>
+                    <li><a data-i18n="t5" href="../../index.html#projetos" class="menu-link ativo">Projetos</a></li>
+                    <li><a data-i18n="t6" href="../../index.html#contato" class="menu-link">Contato</a></li>
+                </ul>
+            </nav>
+            <div class="nav-acoes">
+                <div class="idiomas" role="group" aria-label="Idioma / Language">
+                    <button type="button" data-idioma="pt" aria-pressed="true" title="Português">PT</button>
+                    <button type="button" data-idioma="en" aria-pressed="false" title="English">EN</button>
+                    <button type="button" data-idioma="es" aria-pressed="false" title="Español">ES</button>
+                </div>
+                <button data-i18n-attr="t60" class="btn-icone" id="btn-tema" type="button" aria-label="Alternar tema claro/escuro">
+                    <i class="fa-solid fa-moon icone-escuro"></i>
+                    <i class="fa-solid fa-sun icone-claro"></i>
+                </button>
+                <button data-i18n-attr="t61" class="btn-icone btn-menu" id="btn-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <div class="projeto-header">
+            <div class="header-bg"></div>
+            <a class="tcc-folhas" href="../../assets/TCC/TCC - Michel Junior.pdf" target="_blank" rel="noopener" data-i18n-attr="t180" aria-label="Abrir o TCC em PDF">
+                <img src="./imagens/pagina-resultados.webp" alt="" width="910" height="1287">
+                <img src="./imagens/capa.webp" data-i18n-attr="t181" alt="Capa do TCC" width="910" height="1287">
+            </a>
+
+            <div class="meta">
+                <span class="destaque-selo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> <span data-i18n="t100">TCC aprovado com nota 9,8</span></span>
+                <h1 class="projeto-titulo tcc-titulo" data-i18n="t101">Prevendo o risco de brucelose bovina com machine learning</h1>
+                <p class="projeto-sobre" data-i18n="t102">A brucelose causa prejuízo na pecuária e também passa para as pessoas. No Nordeste, poucos animais são testados, então muitos focos nem chegam aos registros oficiais.</p>
+                <p class="projeto-sobre" data-i18n="t103">No meu TCC em <strong>Análise e Desenvolvimento de Sistemas</strong> (IFPI, 2026), juntei dados públicos de saúde animal, rebanho e clima e comparei modelos para apontar em quais municípios o risco de surto é maior.</p>
+                <div class="btn-row">
+                    <a class="btn btn-doc" href="../../assets/TCC/TCC - Michel Junior.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i><span data-i18n="t104">Ler o TCC</span></a>
+                </div>
+            </div>
+        </div>
+
+        <section class="funcionalidades">
+            <h2 class="secao-titulo" data-i18n="t105">Em números</h2>
+            <ul class="tcc-numeros">
+                <li><strong data-i18n="t106">19.736</strong><span data-i18n="t107">registros de município por ano, de 2014 a 2024</span></li>
+                <li><strong>3</strong><span data-i18n="t108">bases públicas cruzadas: MAPA, IBGE e INMET</span></li>
+                <li><strong data-i18n="t109">0,987</strong><span data-i18n="t110">de AUC no melhor modelo, o Random Forest</span></li>
+                <li><strong data-i18n="t111">9,8</strong><span data-i18n="t112">de 10: a nota da banca, em 18 de julho de 2026</span></li>
+            </ul>
+        </section>
+
+        <section class="funcionalidades">
+            <h2 class="secao-titulo" data-i18n="t113">Como foi feito</h2>
+            <div class="funcionalidades-grid">
+                <div class="funcionalidades-card">
+                    <i class="fa-solid fa-database"></i>
+                    <h3 data-i18n="t114">Juntar os dados</h3>
+                    <p data-i18n="t115">Cruzei vacinação e focos (MAPA), rebanho (IBGE) e clima (INMET) pelo código do município e pelo ano.</p>
+                </div>
+                <div class="funcionalidades-card">
+                    <i class="fa-solid fa-broom"></i>
+                    <h3 data-i18n="t116">Preencher as falhas</h3>
+                    <p data-i18n="t117">Usei o KNN Imputer para estimar valores ausentes, principalmente de clima, e padronizei as escalas das variáveis.</p>
+                </div>
+                <div class="funcionalidades-card">
+                    <i class="fa-solid fa-scale-balanced"></i>
+                    <h3 data-i18n="t118">Equilibrar as classes</h3>
+                    <p data-i18n="t119">Municípios com foco são minoria. O SMOTE criou exemplos sintéticos dessa classe só no treino, sem mexer no teste.</p>
+                </div>
+                <div class="funcionalidades-card">
+                    <i class="fa-solid fa-vial-circle-check"></i>
+                    <h3 data-i18n="t120">Treinar e testar</h3>
+                    <p data-i18n="t121">Ajustei os modelos com validação cruzada de 10 partes e avaliei todos nos mesmos 5.921 registros separados para teste.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="funcionalidades" id="resultados">
+            <h2 class="secao-titulo" data-i18n="t122">Resultados</h2>
+            <p class="tcc-texto" data-i18n="t123">O <strong>Random Forest</strong> teve o melhor resultado geral: maior AUC, acurácia, precisão e F1. A <strong>Árvore de Decisão</strong> encontrou mais focos reais (sensibilidade de 0,93 contra 0,86), mas com mais alarmes falsos.</p>
+            <div class="tcc-tabela" tabindex="0" role="region" data-i18n-attr="t182" aria-label="Tabela com o desempenho dos modelos">
+                <table>
+                    <thead><tr>
+                        <th scope="col" data-i18n="t124">Modelo</th><th scope="col">AUC</th><th scope="col" data-i18n="t125">Acurácia</th><th scope="col" data-i18n="t126">Precisão</th><th scope="col" data-i18n="t127">Sensibilidade</th><th scope="col">F1</th>
+                    </tr></thead>
+                    <tbody>
+                        <tr class="melhor"><th scope="row">Random Forest</th><td class="maior" data-i18n="t128">0,9872</td><td class="maior" data-i18n="t129">0,98</td><td class="maior" data-i18n="t130">0,63</td><td data-i18n="t131">0,86</td><td class="maior" data-i18n="t132">0,73</td></tr>
+                        <tr><th scope="row" data-i18n="t133">Árvore de Decisão</th><td data-i18n="t134">0,9672</td><td data-i18n="t135">0,96</td><td data-i18n="t136">0,48</td><td class="maior" data-i18n="t137">0,93</td><td data-i18n="t138">0,64</td></tr>
+                        <tr><th scope="row" data-i18n="t139">Rede Neural (MLP)</th><td data-i18n="t140">0,9636</td><td data-i18n="t141">0,92</td><td data-i18n="t142">0,30</td><td data-i18n="t143">0,90</td><td data-i18n="t144">0,45</td></tr>
+                        <tr><th scope="row" data-i18n="t145">Chute aleatório (base)</th><td data-i18n="t146">0,5000</td><td data-i18n="t147">0,51</td><td data-i18n="t148">0,04</td><td data-i18n="t149">0,55</td><td data-i18n="t150">0,08</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="tcc-nota" data-i18n="t151">Em negrito, o maior valor de cada coluna. Precisão, sensibilidade e F1 são da classe com foco de brucelose.</p>
+
+            <div class="tcc-graficos">
+                <div class="tcc-painel">
+                    <h3 data-i18n="t152">O que mais pesou na previsão</h3>
+                    <ul class="barras barras-largas">
+                        <li class="barra melhor">
+                            <span class="barra-nome" data-i18n="t153">Fêmeas em idade reprodutiva</span>
+                            <span class="barra-trilho" aria-hidden="true"><span style="width:100%"></span></span>
+                            <span class="barra-valor" data-i18n="t154">25%</span>
+                        </li>
+                        <li class="barra melhor">
+                            <span class="barra-nome" data-i18n="t155">Fêmeas não vacinadas</span>
+                            <span class="barra-trilho" aria-hidden="true"><span style="width:88%"></span></span>
+                            <span class="barra-valor" data-i18n="t156">22%</span>
+                        </li>
+                        <li class="barra melhor">
+                            <span class="barra-nome" data-i18n="t157">Densidade do rebanho</span>
+                            <span class="barra-trilho" aria-hidden="true"><span style="width:84%"></span></span>
+                            <span class="barra-valor" data-i18n="t158">21%</span>
+                        </li>
+                        <li class="barra">
+                            <span class="barra-nome" data-i18n="t159">Cobertura vacinal (%)</span>
+                            <span class="barra-trilho" aria-hidden="true"><span style="width:60%"></span></span>
+                            <span class="barra-valor" data-i18n="t160">15%</span>
+                        </li>
+                        <li class="barra">
+                            <span class="barra-nome" data-i18n="t161">Fêmeas vacinadas</span>
+                            <span class="barra-trilho" aria-hidden="true"><span style="width:40%"></span></span>
+                            <span class="barra-valor" data-i18n="t162">10%</span>
+                        </li>
+                        <li class="barra">
+                            <span class="barra-nome" data-i18n="t163">Temperatura média</span>
+                            <span class="barra-trilho" aria-hidden="true"><span style="width:16%"></span></span>
+                            <span class="barra-valor" data-i18n="t164">4%</span>
+                        </li>
+                        <li class="barra">
+                            <span class="barra-nome" data-i18n="t165">Chuva acumulada</span>
+                            <span class="barra-trilho" aria-hidden="true"><span style="width:12%"></span></span>
+                            <span class="barra-valor" data-i18n="t166">3%</span>
+                        </li>
+                    </ul>
+                    <p class="tcc-nota" data-i18n="t167">Importância de cada variável no Random Forest, em valores aproximados lidos da Figura 3 do TCC.</p>
+                </div>
+                <div class="tcc-painel">
+                    <h3 data-i18n="t168">Curva ROC dos modelos</h3>
+                    <a class="tcc-roc" href="./imagens/curva-roc.png" target="_blank" rel="noopener"><img src="./imagens/curva-roc.png" width="789" height="554" loading="lazy" data-i18n-attr="t183" alt="Curva ROC: Random Forest com AUC de 0,9872, Árvore de Decisão 0,9672, Rede Neural 0,9636 e base aleatória 0,5"></a>
+                    <p class="tcc-nota" data-i18n="t169">Figura 2 do TCC. Quanto mais perto do canto superior esquerdo, melhor o modelo.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="tecnologias tcc-tecnologias">
+            <h2 class="secao-titulo" data-i18n="t170">Tecnologias Utilizadas</h2>
+            <div class="owl-carousel owl-theme" id="skills-carousel">
+                <div class="item tech-item"><i class="devicon-python-plain"></i><strong>Python</strong></div>
+                <div class="item tech-item"><i class="devicon-scikitlearn-plain"></i><strong>scikit-learn</strong></div>
+                <div class="item tech-item"><i class="devicon-pandas-plain"></i><strong>pandas</strong></div>
+                <div class="item tech-item"><i class="devicon-numpy-plain"></i><strong>NumPy</strong></div>
+                <div class="item tech-item"><i class="fa-solid fa-scale-balanced"></i><strong>imbalanced-learn (SMOTE)</strong></div>
+                <div class="item tech-item"><i class="fa-solid fa-cloud"></i><strong>Google Colab</strong></div>
+            </div>
+        </section>
+
+        <section class="aprendizados">
+            <h2 class="secao-titulo" data-i18n="t171">O que Aprendi</h2>
+            <ul class="lista-aprendizados">
+                <li data-i18n="t172">Juntar bases públicas que não foram feitas para conversar entre si e transformar tudo em uma tabela só.</li>
+                <li data-i18n="t173">Desconfiar da acurácia: com poucos focos na base, um modelo pode acertar quase tudo e mesmo assim não servir.</li>
+                <li data-i18n="t174">Escolher entre encontrar mais focos e dar menos alarmes falsos, olhando sensibilidade, precisão e F1 juntos.</li>
+                <li data-i18n="t175">Confirmar com teste estatístico (Wilcoxon, p &lt; 0,05) que a vantagem do Random Forest sobre a rede neural não era acaso.</li>
+                <li data-i18n="t176">Deixar claros os limites: o modelo aprende com registros oficiais, que também sofrem com a subnotificação.</li>
+            </ul>
+            <p class="tcc-nota" data-i18n="t177">Orientação: Antonio de Alencar Costa Silva. Coorientação: Maria Hellem Teixeira Abreu.</p>
+        </section>
+
+        <nav class="projeto-nav">
+            <a href="../../index.html#projetos" class="projeto-nav-link prev" data-i18n="t178"><i class="fa-solid fa-arrow-left"></i> Voltar para Projetos</a>
+            <a href="../brilhoperdido/brilhoperdido.html" class="projeto-nav-link next" data-i18n="t179">Próximo Projeto: Brilho Perdido <i class="fa-solid fa-arrow-right"></i></a>
+        </nav>
+
+    </main>
+
+    <footer class="rodape">
+        <div class="container">
+            <div class="rodape-topo">
+                <div class="rodape-intro">
+                    <p data-i18n="t39" class="rodape-nome">Michel Júnior<span>.</span></p>
+                    <p data-i18n="t40" class="rodape-frase">Desenvolvedor Full Stack: sistemas web, jogos e suporte de TI.</p>
+                    <p data-i18n="t41" class="rodape-sobre">Feito à mão com HTML, CSS e JavaScript puro, sem framework, publicado no GitHub Pages.</p>
+                    <p data-i18n="t42" class="rodape-status"><span class="ponto-online" aria-hidden="true"></span> Disponível para novas oportunidades</p>
+                </div>
+                <nav data-i18n-attr="t63" class="rodape-coluna" aria-label="Navegação do rodapé">
+                    <p data-i18n="t43" class="rodape-titulo">Navegação</p>
+                    <ul class="rodape-links dividido">
+                        <li><a data-i18n="t44" href="../../index.html#sobre">Sobre</a></li>
+                        <li><a data-i18n="t45" href="../../index.html#projetos">Projetos</a></li>
+                        <li><a data-i18n="t46" href="../../index.html#experiencia">Experiência</a></li>
+                        <li><a data-i18n="t47" href="../../index.html#servicos">Serviços</a></li>
+                        <li><a data-i18n="t48" href="../../index.html#contato">Contato</a></li>
+                        <li><a data-i18n="t49" href="../../index.html#inicio">Início</a></li>
+                    </ul>
+                </nav>
+                <div class="rodape-coluna">
+                    <p data-i18n="t50" class="rodape-titulo">Redes</p>
+                    <ul class="rodape-links">
+                        <li><a data-i18n="t51" href="https://github.com/MichasBaiano" target="_blank" rel="noopener">GitHub</a></li>
+                        <li><a data-i18n="t52" href="https://www.linkedin.com/in/devmichelferreira" target="_blank" rel="noopener">LinkedIn</a></li>
+                        <li><a data-i18n="t53" href="mailto:programamichel@gmail.com">E-mail</a></li>
+                        <li><a data-i18n="t54" href="https://wa.me/5586994958052" target="_blank" rel="noopener">WhatsApp</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="rodape-base">
+                <p class="rodape-direitos">© <span id="ano">2026</span> Michel Júnior · Pedro II – PI. <span data-i18n="t55">Todos os direitos reservados.</span></p>
+                <div class="rodape-stack">
+                    <span data-i18n="t56">Feito com</span>
+                    <ul data-i18n-attr="t64" aria-label="Tecnologias deste site">
+                        <li data-i18n-attr="t65" title="HTML5"><i class="devicon-html5-plain"></i></li>
+                        <li data-i18n-attr="t66" title="CSS3"><i class="devicon-css3-plain"></i></li>
+                        <li data-i18n-attr="t67" title="JavaScript"><i class="devicon-javascript-plain"></i></li>
+                        <li data-i18n-attr="t68" title="GitHub"><i class="devicon-github-original"></i></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="imageModal" class="modal">
+        <span data-i18n="t57" class="close">&times;</span>
+        <img class="modal-content" id="modalImg">
+        <div id="caption"></div>
+    </div>
+
+    <!-- JS do Owl Carousel -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+    <script src="../../scripts/idiomas/tcc.js"></script>
+
+    <script src="../../scripts/idioma.js"></script>
+
+    <script src="../../scripts/home.js"></script>
+    <script src="../../scripts/main.js"></script>
+</body>
+</html>

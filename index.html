@@ -185,7 +185,7 @@
 
                         <div class="numeros">
                             <div class="numero-card revelar">
-                                <span data-i18n="i21" class="numero">4</span>
+                                <span data-i18n="i21" class="numero">5</span>
                                 <span data-i18n="i22" class="numero-legenda">projetos publicados</span>
                             </div>
                             <div class="numero-card revelar">
@@ -216,7 +216,7 @@
                 <div class="secao-cabecalho revelar">
                     <span data-i18n="i30" class="secao-rotulo">Projetos</span>
                     <h2 data-i18n="i31" class="secao-titulo">O que eu já construí</h2>
-                    <p data-i18n="i32" class="secao-intro">Jogos, sistemas web, app e desktop. Abra um projeto para ver telas, decisões e aprendizados.</p>
+                    <p data-i18n="i32" class="secao-intro">Jogos, sistemas web, app, desktop e machine learning. Abra um projeto para ver telas, decisões e aprendizados.</p>
                 </div>
 
                 <!-- Projeto em destaque: sistema da Eureka, em uso de verdade -->
@@ -262,6 +262,61 @@
                         <div class="destaque-acoes">
                             <a href="https://eurekapedroii.com.br" class="btn-pilula claro" target="_blank" rel="noopener"><span data-i18n="i233">Ver o site no ar</span> <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
                             <a href="#experiencia" class="btn-pilula contorno" data-i18n="i234">Como foi o trabalho</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- TCC: machine learning -->
+                <article class="destaque destaque-tcc revelar">
+                    <div class="destaque-info">
+                        <span class="destaque-selo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> <span data-i18n="i280">TCC aprovado com nota 9,8</span></span>
+                        <h3 data-i18n="i281">Risco de brucelose bovina com machine learning</h3>
+                        <p data-i18n="i282">Meu TCC no IFPI: cruzei dados públicos de saúde animal, rebanho e clima para prever quais municípios do Nordeste têm mais risco de surto.</p>
+                        <ul class="destaque-lista">
+                            <li><i class="fa-solid fa-database" aria-hidden="true"></i><span data-i18n="i283">19.736 registros de 2014 a 2024, vindos do MAPA, IBGE e INMET</span></li>
+                            <li><i class="fa-solid fa-trophy" aria-hidden="true"></i><span data-i18n="i284">Random Forest foi o melhor modelo, com AUC de 0,987</span></li>
+                        </ul>
+                        <ul class="tecnologias" data-i18n-attr="i298" aria-label="Tecnologias usadas">
+                            <li><i class="devicon-python-plain colored" aria-hidden="true"></i><span>Python</span></li>
+                            <li><i class="devicon-scikitlearn-plain colored" aria-hidden="true"></i><span>scikit-learn</span></li>
+                            <li><i class="devicon-pandas-plain" aria-hidden="true"></i><span>pandas</span></li>
+                            <li><i class="devicon-numpy-plain colored" aria-hidden="true"></i><span>NumPy</span></li>
+                        </ul>
+                        <div class="destaque-acoes">
+                            <a href="./projetos/tcc/tcc.html" class="btn-pilula claro"><span data-i18n="i285">Ver o projeto</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                            <a href="./assets/TCC/TCC - Michel Junior.pdf" class="btn-pilula contorno" target="_blank" rel="noopener" data-i18n="i286">Ler o TCC (PDF)</a>
+                        </div>
+                    </div>
+                    <div class="destaque-tela">
+                        <div class="navegador-barra">
+                            <span class="bolinha vermelha"></span><span class="bolinha amarela"></span><span class="bolinha verde"></span>
+                            <span class="navegador-url" data-i18n="i287">resultados do TCC</span>
+                        </div>
+                        <div class="tcc-resumo">
+                            <p class="tcc-resumo-titulo" data-i18n="i288">Random Forest teve o melhor equilíbrio</p>
+                            <ul class="barras">
+                        <li class="barra melhor">
+                            <span class="barra-nome">Random Forest</span>
+                            <span class="barra-trilho" aria-hidden="true"><span style="width:73%"></span></span>
+                            <span class="barra-valor" data-i18n="i289">0,73</span>
+                        </li>
+                        <li class="barra">
+                            <span class="barra-nome" data-i18n="i290">Árvore de Decisão</span>
+                            <span class="barra-trilho" aria-hidden="true"><span style="width:64%"></span></span>
+                            <span class="barra-valor" data-i18n="i291">0,64</span>
+                        </li>
+                        <li class="barra">
+                            <span class="barra-nome" data-i18n="i292">Rede Neural (MLP)</span>
+                            <span class="barra-trilho" aria-hidden="true"><span style="width:45%"></span></span>
+                            <span class="barra-valor" data-i18n="i293">0,45</span>
+                        </li>
+                        <li class="barra">
+                            <span class="barra-nome" data-i18n="i294">Chute aleatório</span>
+                            <span class="barra-trilho" aria-hidden="true"><span style="width:8%"></span></span>
+                            <span class="barra-valor" data-i18n="i295">0,08</span>
+                        </li>
+                            </ul>
+                            <p class="tcc-nota" data-i18n="i296">F1 da classe com foco, de 0 a 1. Junta precisão e sensibilidade.</p>
                         </div>
                     </div>
                 </article>
@@ -466,6 +521,7 @@
                                 <li data-i18n="i245">Foi no curso superior que nasceram os projetos deste portfólio: o jogo Brilho Perdido, o Capelão Bet, a Urna Eletrônica e o Faz Frete.</li>
                                 <li data-i18n="i246">Todos feitos em equipe: dividíamos as tarefas, versionávamos o código no GitHub e apresentávamos o resultado para a turma e em eventos.</li>
                                 <li data-i18n="i247">Aprofundei back-end, banco de dados, orientação a objetos, levantamento de requisitos e modelagem com diagramas UML.</li>
+                                <li data-i18n="i297">Meu TCC, sobre risco de brucelose bovina com machine learning, foi aprovado com <strong>nota 9,8</strong>. <a href="./projetos/tcc/tcc.html">Ver o TCC</a></li>
                             </ul>
                             <ul class="tecnologias" aria-label="Tecnologias usadas" data-i18n-attr="i248">
                                 <li><i class="devicon-python-plain colored" aria-hidden="true"></i><span>Python · Flask</span></li>

@@ -1967,6 +1967,8 @@ html:not(.js) .secao-rotulo::before { transform: scaleX(1); }
     border: 1px solid color-mix(in srgb, #3ddc84 35%, transparent);
 }
 
+[data-theme="light"] .destaque-selo { color: #137a41; }
+
 .destaque-lista {
     list-style: none;
     display: grid;
@@ -1987,6 +1989,57 @@ html:not(.js) .secao-rotulo::before { transform: scaleX(1); }
 @media (max-width: 980px) {
     .destaque { grid-template-columns: 1fr; padding: 1.25rem; }
     .destaque-tela { transform: none; }
+}
+
+/* TCC em destaque: mesma moldura do Eureka, espelhada e em azul */
+.destaque-tcc {
+    grid-template-columns: 1fr 1.05fr;
+    background:
+        radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--h1) 28%, transparent), transparent 50%),
+        var(--superficie);
+}
+
+.destaque-tcc::before { background: linear-gradient(240deg, var(--destaque), var(--h1), transparent 60%); }
+.destaque-tcc .destaque-tela { transform: perspective(1200px) rotateY(-6deg) rotateX(2deg); }
+.destaque-tcc:hover .destaque-tela { transform: none; }
+
+.tcc-resumo { padding: 1.6rem 1.5rem 1.4rem; background: var(--superficie); }
+.tcc-resumo-titulo { font-weight: 700; margin-bottom: 1.2rem; }
+.tcc-nota { margin-top: 1.1rem; font-size: 0.85rem; color: var(--texto-suave); }
+
+/* Barras horizontais com o valor escrito ao lado */
+.barras { list-style: none; display: grid; gap: 0.9rem; }
+
+.barra {
+    display: grid;
+    grid-template-columns: 9.5rem 1fr 2.6rem;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 0.9rem;
+}
+
+.barra-nome { color: var(--texto-suave); line-height: 1.3; }
+.barra-valor { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.barra-trilho { height: 16px; border-left: 1px solid var(--borda); }
+.barra-trilho > span {
+    display: block;
+    height: 100%;
+    border-radius: 0 4px 4px 0;
+    background: color-mix(in srgb, var(--texto-suave) 55%, var(--superficie));
+}
+.barra.melhor .barra-nome { color: var(--texto); font-weight: 600; }
+.barra.melhor .barra-trilho > span { background: var(--destaque); }
+
+.marco-topicos a { color: var(--destaque); font-weight: 600; text-underline-offset: 3px; }
+
+@media (max-width: 980px) {
+    .destaque-tcc { grid-template-columns: 1fr; }
+    .destaque-tcc .destaque-tela { transform: none; }
+}
+
+@media (max-width: 480px) {
+    .barra { grid-template-columns: 1fr auto; gap: 0.25rem 0.8rem; }
+    .barra-trilho { grid-row: 2; grid-column: 1 / -1; height: 12px; }
 }
 
 

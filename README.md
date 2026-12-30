@@ -12,9 +12,9 @@ Meu portfólio de Desenvolvedor Full Stack: quem eu sou, o que já construí, on
 | --- | --- |
 | **Início** | Fundo animado que reage ao mouse (rede de pontos, globo de partículas, meteoros e explosão ao clicar), nome com letras animadas, cargo sendo digitado e uma janela de código com abas em Python, Java, JavaScript e C#. |
 | **Sobre** | Texto em primeira pessoa, números rápidos e uma foto interativa: ela vira partículas que fogem do mouse e explodem com um clique. |
-| **Projetos** | Destaque para o sistema da **Eureka** (com prints reais), seguido de um carrossel com Brilho Perdido, Capelão.Bet, FazFrete e Urna Eletrônica, cada um com página própria. |
+| **Projetos** | Destaque para o sistema da **Eureka** (com prints reais) e para o meu **TCC** de machine learning, seguidos de um carrossel com Brilho Perdido, Capelão.Bet, FazFrete e Urna Eletrônica, cada um com página própria. |
 | **Experiência** | Linha do tempo com logo da empresa, tipo de contrato, tópicos e tecnologias. |
-| **Formação** | Linha do tempo no IFPI: Técnico em Informática (com diploma) e Análise e Desenvolvimento de Sistemas. |
+| **Formação** | Linha do tempo no IFPI: Técnico em Informática (com diploma) e Análise e Desenvolvimento de Sistemas (com o TCC). |
 | **Serviços** | O que eu ofereço: sites, sistemas web, automação, suporte técnico, jogos em Unity e protótipos de apps. |
 | **Contato** | E-mail, WhatsApp, LinkedIn, GitHub e currículo em português, inglês e espanhol. |
 
@@ -34,6 +34,14 @@ Site e sistema de gestão escolar que criei sozinho para a **Eureka – Reforço
 Node.js · Express · EJS · PostgreSQL · Sequelize · Tailwind CSS · JWT · Docker · Nginx
 
 [Ver o site da Eureka](https://eurekapedroii.com.br)
+
+## TCC: risco de brucelose bovina com machine learning
+
+Trabalho de conclusão do curso de Análise e Desenvolvimento de Sistemas (IFPI, 2026), **aprovado com nota 9,8**. Cruza dados públicos do MAPA, IBGE e INMET (19.736 registros, de 2014 a 2024) para prever o risco de surto nos municípios do Nordeste. O melhor modelo foi o Random Forest, com AUC de 0,987.
+
+Python · scikit-learn · pandas · NumPy · imbalanced-learn (SMOTE) · Google Colab
+
+[Ler o TCC (PDF)](assets/TCC/TCC%20-%20Michel%20Junior.pdf)
 
 ## Outros projetos
 
@@ -64,6 +72,7 @@ Node.js · Express · EJS · PostgreSQL · Sequelize · Tailwind CSS · JWT · D
 └── assets/
     ├── Curriculo/           currículos em PT, EN e ES
     ├── Diplomas/            diploma do técnico
+    ├── TCC/                 TCC em PDF
     └── img/                 foto, logos, ícones e prints
 ```
 

@@ -380,6 +380,71 @@ figcaption {
     transform: translateY(-3px);
 }
 
+/* --- Página do TCC --- */
+.tcc-titulo { font-size: clamp(1.8rem, 3.8vw, 2.6rem); margin-top: 0.9rem; }
+
+.tcc-folhas { position: relative; display: block; padding: 1rem 0; text-align: center; }
+.tcc-folhas img {
+    width: 58%;
+    height: auto;
+    border-radius: 6px;
+    background: #fff;
+    border: 1px solid var(--borda);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    transition: transform 0.4s ease;
+}
+.tcc-folhas img:first-child { position: absolute; left: 38%; top: 1rem; transform: rotate(6deg); }
+.tcc-folhas img:last-child { position: relative; margin-left: 5%; transform: rotate(-3deg); }
+.tcc-folhas:hover img:first-child { transform: translateX(10px) rotate(8deg); }
+.tcc-folhas:hover img:last-child { transform: translateX(-6px) rotate(-4deg); }
+
+.tcc-numeros {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+.tcc-numeros li {
+    padding: 1.4rem 1.3rem;
+    border-radius: var(--raio);
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+}
+.tcc-numeros strong { display: block; font-size: 2rem; line-height: 1.2; letter-spacing: -0.02em; }
+.tcc-numeros span { color: var(--texto-suave); font-size: 0.95rem; }
+
+.tcc-texto { max-width: 760px; margin-bottom: 1.5rem; color: var(--texto-suave); font-size: 1.05rem; }
+.tcc-texto strong { color: var(--texto); }
+
+.tcc-tabela { overflow-x: auto; border: 1px solid var(--borda); border-radius: var(--raio); background: var(--superficie); }
+.tcc-tabela table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 0.97rem; }
+.tcc-tabela th, .tcc-tabela td { padding: 0.9rem 1.2rem; text-align: right; font-variant-numeric: tabular-nums; }
+.tcc-tabela th:first-child { text-align: left; }
+.tcc-tabela thead th { color: var(--texto-suave); font-size: 0.85rem; font-weight: 600; }
+.tcc-tabela tbody tr { border-top: 1px solid var(--borda); }
+.tcc-tabela tbody th { font-weight: 500; }
+.tcc-tabela td { color: var(--texto-suave); }
+.tcc-tabela td.maior { color: var(--texto); font-weight: 700; }
+.tcc-tabela .melhor { background: color-mix(in srgb, var(--destaque) 10%, transparent); }
+.tcc-tabela .melhor th { font-weight: 700; }
+
+.tcc-graficos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 2rem; }
+.tcc-painel { padding: 1.5rem; border-radius: var(--raio); background: var(--superficie); border: 1px solid var(--borda); }
+.tcc-painel h3 { font-size: 1.1rem; margin-bottom: 1.2rem; }
+.tcc-roc { display: block; padding: 0.5rem; border-radius: 10px; background: #fff; border: 1px solid var(--borda); }
+.tcc-roc img { display: block; width: 100%; height: auto; }
+
+/* .tecnologias também existe em style.css como lista de etiquetas */
+.tcc-tecnologias { display: block; margin-top: 0; }
+
+@media (max-width: 900px) {
+    .tcc-numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tcc-graficos { grid-template-columns: minmax(0, 1fr); }
+    .tcc-folhas { max-width: 380px; width: 100%; margin: 0 auto; }
+}
+
+@media (max-width: 420px) { .tcc-numeros { grid-template-columns: 1fr; } }
+
 /* --- Animações --- */
 @keyframes zoomIn {
     from { transform: scale(0.8); opacity: 0; }
